@@ -636,3 +636,57 @@ body {
     width: 100%;
   }
 }
+
+/* ========================================
+   PORTFOLIO FONT SYSTEM
+======================================== */
+
+:root {
+  --title-font: Georgia, "Times New Roman", serif;
+  --text-font: Arial, Helvetica, sans-serif;
+}
+
+/* Normal text throughout the portfolio */
+
+body,
+button,
+input,
+textarea {
+  font-family: var(--text-font);
+}
+
+/* Large page and collection titles */
+
+h1,
+h2,
+h3,
+.collection-title h1,
+.about-text h1,
+.contact-content h1 {
+  font-family: var(--title-font);
+  font-weight: 400;
+}
+
+/* Website name and navigation */
+
+.site-name,
+.navigation,
+.navigation a,
+.dropdown summary {
+  font-family: var(--text-font);
+}
+
+/* Paragraphs and captions */
+
+p,
+.image-caption,
+figcaption {
+  font-family: var(--text-font);
+}
+
+.collection-title h1,
+.about-text h1,
+.contact-content h1 {
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}

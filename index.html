@@ -11,45 +11,208 @@
 
   <title>Yasmyna Barakat Photography</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./home.css">
 </head>
 
 <body>
 
-  <header class="site-header">
-    <a class="site-name" href="index.html">
+  <main class="home-experience">
+
+    <!-- Initial landing-page name -->
+
+    <a class="intro-name" href="index.html">
       Yasmyna Barakat
     </a>
-    
-<nav class="navigation">
-  <a href="index.html">Home</a>
 
-  <details class="dropdown">
-    <summary>Collections ▾</summary>
 
-    <div class="dropdown-menu">
-      <a href="portraits.html">Portraits</a>
-      <a href="street.html">Street</a>
-      <a href="architecture.html">Architecture</a>
-    </div>
-  </details>
+    <!-- Coloured border behind the image -->
 
-  <a href="about.html">About</a>
-  <a href="contact.html">Contact</a>
-</nav>
-  </header>
+    <div
+      class="gradient-frame"
+      aria-hidden="true"
+    ></div>
 
-  <main class="intro">
-    <img
-      class="intro-image"
-      src="/images/Echoed Openings.jpg"
-      alt="Echoed openings"
-    >
 
-    <p class="intro-sentence">
-      Photography shaped by people, places, and everyday moments.
+    <!-- The same photograph is used throughout the animation -->
+
+    <section class="photo-stage">
+
+      <img
+        class="hero-image"
+        src="/images/DSC00835.JPG"
+        alt="Featured photograph by Yasmyna Barakat"
+      >
+
+      <div
+        class="hero-shade"
+        aria-hidden="true"
+      ></div>
+
+
+      <!-- Initial landing-page text -->
+
+      <div class="intro-content">
+
+        <p class="intro-label">
+          Selected work
+        </p>
+
+        <h1 class="intro-title">
+          Photography
+        </h1>
+
+        <button
+          class="view-button"
+          type="button"
+          aria-label="Enter photography website"
+        >
+          View
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- Initial landing-page year -->
+
+    <p class="intro-year">
+      © 2026
     </p>
+
+
+    <!-- Final full-screen homepage navigation -->
+
+    <header class="final-header">
+
+      <a class="final-logo" href="index.html">
+        Yasmyna Barakat
+      </a>
+
+      <nav
+        class="final-navigation"
+        aria-label="Main navigation"
+      >
+
+       <a href="index.html#home">
+         Home
+       </a>
+  
+
+        <details class="final-dropdown">
+
+          <summary>
+            Collections
+          </summary>
+
+          <div class="final-dropdown-menu">
+
+            <a href="portraits.html">
+              Portraits
+            </a>
+
+            <a href="street.html">
+              Street
+            </a>
+
+            <a href="architecture.html">
+              Architecture
+            </a>
+
+          </div>
+
+        </details>
+
+        <a href="about.html">
+          About
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+      </nav>
+
+    </header>
+
+
+    <!-- Optional text shown on final homepage -->
+
+    <div class="final-text">
+
+      <p>
+        Selected photographic work
+      </p>
+
+      <h2>
+        Photography
+      </h2>
+
+    </div>
+
   </main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const viewButton = document.querySelector(".view-button");
+
+    let animationStarted = false;
+
+    function showFinishedHomepage() {
+      document.body.classList.add(
+        "is-widescreen",
+        "is-fullscreen",
+        "site-ready"
+      );
+
+      animationStarted = true;
+
+      if (viewButton) {
+        viewButton.disabled = true;
+      }
+    }
+
+    /* Open the finished homepage when the URL ends in #home */
+    if (window.location.hash === "#home") {
+      showFinishedHomepage();
+    }
+
+    /* Also respond when Home is clicked on the same page */
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash === "#home") {
+        showFinishedHomepage();
+      }
+    });
+
+    if (!viewButton) {
+      return;
+    }
+
+    viewButton.addEventListener("click", function () {
+      if (animationStarted) {
+        return;
+      }
+
+      animationStarted = true;
+
+      viewButton.textContent = "Opening";
+      viewButton.disabled = true;
+
+      document.body.classList.add("is-widescreen");
+
+      window.setTimeout(function () {
+        document.body.classList.add("is-fullscreen");
+      }, 850);
+
+      window.setTimeout(function () {
+        document.body.classList.add("site-ready");
+
+        /* Update the URL without reloading the page */
+        history.replaceState(null, "", "index.html#home");
+      }, 1850);
+    });
+  });
+</script>
 
 </body>
 

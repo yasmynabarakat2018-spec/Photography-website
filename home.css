@@ -1,0 +1,721 @@
+/* ========================================
+   BASIC RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+
+  background: #f4f1ec;
+  color: #171717;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ========================================
+   WHOLE HOMEPAGE
+======================================== */
+
+.home-experience {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+
+  overflow: hidden;
+}
+
+
+/* ========================================
+   FIRST-PAGE NAME
+======================================== */
+
+.intro-name {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  z-index: 30;
+
+  color: #171717;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transform: translateX(-50%);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s ease;
+}
+
+
+/* ========================================
+   YEAR
+======================================== */
+
+.intro-year {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 30;
+
+  margin: 0;
+
+  color: #171717;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+
+  transform: translateX(-50%);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s ease;
+}
+
+
+/* ========================================
+   INITIAL IMAGE SIZE
+======================================== */
+
+:root {
+  --initial-image-width: min(72vw, 1080px);
+  --initial-image-height: min(60vh, 590px);
+  --frame-size: 18px;
+}
+
+
+/* ========================================
+   COLOURED BORDER
+======================================== */
+
+.gradient-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+
+  width: calc(
+    var(--initial-image-width) + var(--frame-size)
+  );
+
+  height: calc(
+    var(--initial-image-height) + var(--frame-size)
+  );
+
+  background:
+    linear-gradient(
+      135deg,
+      #a8aea8,
+      #8e9c98,
+      #aaa19b,
+      #8b8a84
+    );
+
+  background-size: 300% 300%;
+
+  transform: translate(-50%, -50%);
+
+  animation: frame-movement 9s ease infinite;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s ease;
+}
+
+@keyframes frame-movement {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* ========================================
+   PHOTOGRAPH CONTAINER
+======================================== */
+
+.photo-stage {
+  position: fixed;
+
+  top: calc(
+    50% - (var(--initial-image-height) / 2)
+  );
+
+  left: calc(
+    50% - (var(--initial-image-width) / 2)
+  );
+
+  z-index: 10;
+
+  width: var(--initial-image-width);
+  height: var(--initial-image-height);
+
+  overflow: hidden;
+
+  background: #181818;
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.18);
+
+  transform: none;
+
+  transition:
+    top 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    left 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    box-shadow 0.7s ease;
+
+  will-change:
+    top,
+    left,
+    width,
+    height;
+
+  backface-visibility: hidden;
+}
+
+
+/* ========================================
+   PHOTOGRAPH
+======================================== */
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: translateZ(0);
+
+  backface-visibility: hidden;
+}
+
+
+/* Dark layer over the photograph */
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: rgba(0, 0, 0, 0.28);
+
+  transition: background 0.8s ease;
+}
+
+
+/* ========================================
+   FIRST-PAGE TEXT
+======================================== */
+
+.intro-content {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  color: white;
+  text-align: center;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.7s ease;
+}
+
+.intro-label {
+  margin: 0 0 14px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+
+  text-transform: uppercase;
+}
+
+.intro-title {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   VIEW BUTTON
+======================================== */
+
+.view-button {
+  margin-top: 34px;
+  padding: 12px 25px;
+
+  border: 1px solid white;
+
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.35s ease;
+}
+
+.view-button:hover {
+  background: white;
+  color: #171717;
+}
+
+.view-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+.view-button:disabled {
+  cursor: default;
+}
+
+
+/* ========================================
+   FINAL HOMEPAGE HEADER
+   CENTRED LIKE THE OTHER PAGES
+======================================== */
+
+.final-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 40;
+
+  width: 100%;
+
+  display: block;
+
+  padding: 24px 20px 0;
+
+  color: white;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-15px);
+
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease,
+    visibility 0.65s ease;
+}
+
+
+/* Final Yasmyna Barakat name */
+
+.final-logo {
+  display: inline-block;
+
+  color: white;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1;
+
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* Final navigation */
+
+.final-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  gap: 28px;
+
+  margin-top: 16px;
+  margin-left: 0;
+}
+
+.final-navigation a,
+.final-dropdown summary {
+  color: white;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+
+  text-decoration: none;
+  text-transform: lowercase;
+
+  cursor: pointer;
+
+  transition: opacity 0.2s ease;
+}
+
+.final-navigation a:hover,
+.final-dropdown summary:hover {
+  opacity: 0.65;
+}
+
+
+/* ========================================
+   COLLECTIONS DROPDOWN
+======================================== */
+
+.final-dropdown {
+  position: relative;
+
+  text-align: center;
+}
+
+.final-dropdown summary {
+  list-style: none;
+}
+
+.final-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.final-dropdown-menu {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  z-index: 50;
+
+  min-width: 155px;
+  padding: 8px;
+
+  background: rgba(0, 0, 0, 0.78);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  backdrop-filter: blur(8px);
+
+  transform: translateX(-50%);
+}
+
+.final-dropdown-menu a {
+  display: block;
+
+  padding: 9px 12px;
+
+  color: white;
+
+  white-space: nowrap;
+}
+
+.final-dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+
+
+/* ========================================
+   FINAL HOMEPAGE TEXT
+======================================== */
+
+.final-text {
+  position: absolute;
+  left: 42px;
+  bottom: 42px;
+  z-index: 35;
+
+  color: white;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(18px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s ease;
+}
+
+.final-text p {
+  margin: 0 0 10px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.final-text h2 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+
+/* ========================================
+   STEP 1
+   EXPAND INTO WIDE SCREEN
+======================================== */
+
+body.is-widescreen .gradient-frame {
+  opacity: 0;
+}
+
+body.is-widescreen .intro-name {
+  opacity: 0;
+
+  transform: translate(-50%, -15px);
+}
+
+body.is-widescreen .intro-year {
+  opacity: 0;
+
+  transform: translate(-50%, 15px);
+}
+
+body.is-widescreen .intro-content {
+  opacity: 0;
+
+  transform: scale(0.97);
+}
+
+body.is-widescreen .photo-stage {
+  top: 35px;
+  left: 35px;
+
+  width: calc(100vw - 70px);
+  height: calc(100vh - 70px);
+
+  box-shadow: none;
+}
+
+body.is-widescreen .hero-shade {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+
+/* ========================================
+   STEP 2
+   FILL THE BROWSER
+======================================== */
+
+body.is-fullscreen .photo-stage {
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+}
+
+body.is-fullscreen .hero-shade {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.42),
+      rgba(0, 0, 0, 0.04) 48%,
+      rgba(0, 0, 0, 0.34)
+    );
+}
+
+
+/* ========================================
+   STEP 3
+   SHOW HOMEPAGE TEXT AND NAVIGATION
+======================================== */
+
+body.site-ready .final-header {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+body.site-ready .final-text {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  :root {
+    --initial-image-width: 84vw;
+    --initial-image-height: 62vh;
+    --frame-size: 16px;
+  }
+
+  .final-header {
+    padding: 22px 20px 0;
+  }
+
+  .final-logo {
+    font-size: 19px;
+  }
+
+  .final-navigation {
+    gap: 20px;
+  }
+
+  .final-text {
+    left: 25px;
+    bottom: 30px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+  :root {
+    --initial-image-width: 88vw;
+    --initial-image-height: 58vh;
+    --frame-size: 12px;
+  }
+
+  .home-experience {
+    min-height: 500px;
+  }
+
+  .intro-name {
+    top: 23px;
+
+    width: 90%;
+
+    font-size: 10px;
+    letter-spacing: 0.22em;
+
+    white-space: normal;
+  }
+
+  .intro-year {
+    bottom: 18px;
+  }
+
+  .intro-title {
+    font-size: clamp(30px, 10vw, 50px);
+  }
+
+  body.is-widescreen .photo-stage {
+    top: 12px;
+    left: 12px;
+
+    width: calc(100vw - 24px);
+    height: calc(100vh - 24px);
+  }
+
+  .final-header {
+    padding: 20px 15px 0;
+  }
+
+  .final-logo {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .final-navigation {
+    flex-wrap: wrap;
+
+    gap: 11px 17px;
+
+    margin-top: 13px;
+  }
+
+  .final-navigation a,
+  .final-dropdown summary {
+    font-size: 9px;
+  }
+
+  .final-text {
+    left: 22px;
+    bottom: 24px;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
