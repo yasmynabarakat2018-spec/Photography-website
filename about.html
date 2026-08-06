@@ -9,72 +9,169 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>About — Yasmyna Barakat</title>
+  <title>About | Yasmyna Barakat</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link
+    rel="preload"
+    as="image"
+    href="./images/about.jpg"
+  >
+
+  <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+
+<body class="about-page">
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
 
   <header class="site-header">
-    <a class="site-name" href="index.html?intro=1">
-  Yasmyna Barakat
-</a>
 
-    <nav class="navigation">
-        <a href="index.html#home">
-         Home
-       </a>
+    <a
+      class="site-name"
+      href="index.html?intro=1"
+    >
+      Yasmyna Barakat
+    </a>
 
-      <details class="dropdown">
-        <summary>Collections ▾</summary>
 
-        <div class="dropdown-menu">
-          <a href="portraits.html">Portraits</a>
-          <a href="street.html">Street</a>
-          <a href="architecture.html">Architecture</a>
-        </div>
-      </details>
+    <nav
+      class="navigation"
+      aria-label="Main navigation"
+    >
 
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html">
+        Home
+      </a>
+
+
+    <div class="dropdown">
+
+  <span class="dropdown-label">
+    Collections
+  </span>
+
+  <div class="dropdown-menu">
+
+    <a href="portraits.html">
+      Portraits
+    </a>
+
+    <a href="street.html">
+      Street
+    </a>
+
+    <a href="architecture.html">
+      Architecture
+    </a>
+
+  </div>
+
+</div>
+
+
+
+      <a href="about.html">
+        About
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
     </nav>
+
   </header>
 
-  <main class="about-page">
 
-    <section class="about-layout">
+  <!-- =====================================
+       ABOUT LAYOUT
+  ====================================== -->
 
-      <div class="about-text">
-        <h1>About</h1>
+  <main class="about-layout">
+
+    <!-- Large name -->
+
+    <div class="about-name">
+
+      <h1>
+        <span>Yasmyna</span>
+        <span>Barakat</span>
+      </h1>
+
+    </div>
+
+
+    <!-- Vertical title -->
+
+    <div class="about-role">
+      Photographer
+    </div>
+
+
+    <!-- Portrait -->
+
+    <figure class="about-portrait">
+
+      <img
+        src="./images/about.jpg"
+        alt="Portrait of photographer Yasmyna Barakat"
+      >
+
+    </figure>
+
+
+    <!-- Text -->
+
+    <div class="about-writing">
+
+      <p class="about-quote">
+        Photography lets me slow down, observe and preserve
+        the details that might otherwise pass unnoticed.
+      </p>
+
+
+      <div class="about-biography">
 
         <p>
-          I am a photographer interested in architecture, people,
-          movement, and the small details found in everyday life.
+          I’m Yasmyna Barakat, a photographer drawn to light,
+          structure, people and the quiet moments found in
+          everyday surroundings.
         </p>
 
         <p>
-          My work explores the relationship between light, space,
-          shape, and human experience. Through photography, I aim
-          to create images that feel both observational and personal.
+          My work explores the way places and people can feel
+          familiar and unfamiliar at the same time. Through
+          portraiture, street photography and architecture,
+          I look for repetition, expression, movement and
+          atmosphere.
         </p>
 
         <p>
-         As a student am always looking for inspiration...
+          Photography allows me to share the world from my
+          perspective and invite others to notice what I see.
         </p>
+
       </div>
 
-      <div class="about-image-wrapper">
-        <img
-          class="about-image"
-          src="./images/about.jpg"
-          alt="Yasmyna Barakat"
-        >
-      </div>
-
-    </section>
+    </div>
 
   </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <p>
+      © Yasmyna Barakat Photography
+    </p>
+
+  </footer>
 
 </body>
 

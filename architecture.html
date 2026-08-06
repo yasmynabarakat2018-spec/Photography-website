@@ -11,10 +11,17 @@
 
   <title>Architecture | Yasmyna Barakat</title>
 
+  <link
+    rel="preload"
+    as="image"
+    href="./images/Echoed Openings.jpg"
+  >
+
   <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+
+<body class="architecture-page">
 
   <!-- =====================================
        HEADER
@@ -22,9 +29,13 @@
 
   <header class="site-header">
 
-    <a class="site-name" href="index.html?intro=1">
-  Yasmyna Barakat
-</a>
+    <a
+      class="site-name"
+      href="index.html?intro=1"
+    >
+      Yasmyna Barakat
+    </a>
+
 
     <nav
       class="navigation"
@@ -35,29 +46,26 @@
         Home
       </a>
 
-      <details class="dropdown">
 
-        <summary>
-          Collections ▾
-        </summary>
+      <div class="dropdown">
 
-        <div class="dropdown-menu">
+  <span
+    class="dropdown-label"
+    tabindex="0"
+  >
+    Collections
+  </span>
 
-          <a href="portraits.html">
-            Portraits
-          </a>
+  <div class="dropdown-menu">
 
-          <a href="street.html">
-            Street
-          </a>
+    <a href="portraits.html">Portraits</a>
+    <a href="street.html">Street</a>
+    <a href="architecture.html">Architecture</a>
 
-          <a href="architecture.html">
-            Architecture
-          </a>
+  </div>
 
-        </div>
+</div>
 
-      </details>
 
       <a href="about.html">
         About
@@ -73,7 +81,7 @@
 
 
   <!-- =====================================
-       LARGE ANIMATED IMAGE
+       ARCHITECTURE HERO
   ====================================== -->
 
   <main>
@@ -82,14 +90,16 @@
 
       <img
         class="collection-hero-image"
-        src="/DSC00651.JPG"
-        alt="Architecture photograph titled Echoed Openings"
+        src="/DSC00586.JPG"
+        alt="Architecture photograph"
       >
+
 
       <div
         class="collection-hero-overlay"
         aria-hidden="true"
       ></div>
+
 
       <div class="collection-hero-copy">
 
@@ -107,6 +117,7 @@
 
       </div>
 
+
       <a
         class="collection-scroll"
         href="#architecture-work"
@@ -118,7 +129,7 @@
 
 
     <!-- =====================================
-         EXISTING COLLECTION LAYOUT
+         ARCHITECTURE CONTENT
     ====================================== -->
 
     <section
@@ -133,28 +144,17 @@
         </h2>
 
         <p>
-          Architecture is about more than buildings. This
-          collection looks at shape, repetition, light and
-          the way spaces guide how we move and feel.
+          A study of structure, repetition, geometry and light.
+          These photographs explore the relationship between
+          constructed spaces and the people who move through them.
         </p>
 
       </div>
 
 
-      <!-- =================================
-           IMAGE GRID
-
-           Copy and paste more figure blocks
-           inside this section for your other
-           photographs.
-      ================================== -->
-
       <div class="collection-grid">
 
-        <figure
-          class="gallery-item"
-          tabindex="0"
-        >
+        <figure class="gallery-item">
 
           <img
             src="/Echoed Openings.jpg"
@@ -168,15 +168,13 @@
         </figure>
 
 
-        <!-- Paste your other gallery figures below this line -->
-<figure
-          class="gallery-item"
-          tabindex="0"
-        >
+        <!-- Keep your other gallery images here -->
+
+         <figure class="gallery-item">
 
           <img
             src="/DSC00446.JPG"
-            alt="Parisian Reflections"
+            alt="Echoed Openings"
           >
 
           <figcaption class="image-caption">
@@ -185,39 +183,19 @@
 
         </figure>
 
-         <figure
-          class="gallery-item"
-          tabindex="0"
-        >
-
-          <img
-            src="/DSC00835.JPG"
-            alt="Glowing hierogliphics"
-          >
-
-          <figcaption class="image-caption">
-            Glowing hierogliphics
-          </figcaption>
-
-        </figure>
-
-         <figure
-          class="gallery-item"
-          tabindex="0"
-        >
+         <figure class="gallery-item">
 
           <img
             src="/DSC00651.JPG"
-            alt="Fins and more"
+            alt="Echoed Openings"
           >
 
           <figcaption class="image-caption">
-            Fins and more
+            Sharp Fins
           </figcaption>
 
         </figure>
 
-        
       </div>
 
     </section>

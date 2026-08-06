@@ -12,76 +12,35 @@
   <title>Yasmyna Barakat Photography</title>
 
   <link
-  rel="preload"
-  as="image"
-  href="./images/homepage.jpg"
->
+    rel="preload"
+    as="image"
+    href="./images/homepage.jpg"
+  >
 
   <link rel="stylesheet" href="./home.css">
 
-
-  <!-- Skip the intro after it has already played -->
-
   <script>
-  try {
-    const parameters =
-      new URLSearchParams(window.location.search);
+    try {
+      const parameters =
+        new URLSearchParams(window.location.search);
 
-    const restartIntro =
-      parameters.get("intro") === "1";
+      const restartIntro =
+        parameters.get("intro") === "1";
 
-    if (restartIntro) {
-      sessionStorage.removeItem("portfolioIntroSeen");
-    } else if (
-      sessionStorage.getItem("portfolioIntroSeen") === "yes"
-    ) {
-      document.documentElement.classList.add(
-        "skip-home-intro"
-      );
+      if (restartIntro) {
+        sessionStorage.removeItem("portfolioEntered");
+      } else if (
+        sessionStorage.getItem("portfolioEntered") === "yes"
+      ) {
+        document.documentElement.classList.add("skip-cover");
+      }
+    } catch (error) {
+      console.log("Session storage is unavailable.");
     }
-  } catch (error) {
-    console.log("Intro storage is unavailable.");
-  }
-</script>
-
-  
+  </script>
 </head>
 
-
 <body>
-
-  <!-- =====================================
-       INTRO SCREEN
-  ====================================== -->
-
-  <div class="brand-intro" aria-hidden="true">
-
-    <div class="intro-panel intro-panel-top"></div>
-
-    <div class="intro-panel intro-panel-bottom"></div>
-
-
-    <div class="intro-brand">
-
-      <div
-        class="intro-primary"
-        aria-label="Yasmyna Barakat"
-      >
-        Yasmyna Barakat
-      </div>
-
-
-      <div
-        class="intro-secondary"
-        aria-label="Photography"
-      >
-        Photography
-      </div>
-
-    </div>
-
-  </div>
-
 
   <!-- =====================================
        HOMEPAGE
@@ -95,20 +54,20 @@
       alt="Featured photograph by Yasmyna Barakat"
     >
 
-
     <div
       class="home-overlay"
       aria-hidden="true"
     ></div>
 
 
-    <!-- Header -->
-
     <header class="home-header">
 
-     <a class="home-logo" href="index.html?intro=1">
-      Yasmyna Barakat
-    </a>
+      <a
+        class="home-logo"
+        href="index.html?intro=1"
+      >
+        Yasmyna Barakat
+      </a>
 
 
       <nav
@@ -121,36 +80,29 @@
         </a>
 
 
-        <details class="home-dropdown">
+        <div class="home-dropdown">
 
-          <summary>
-            Collections
-          </summary>
+  <span
+    class="home-dropdown-label"
+    tabindex="0"
+  >
+    Collections
+  </span>
 
+  <div class="home-dropdown-menu">
 
-          <div class="home-dropdown-menu">
+    <a href="portraits.html">Portraits</a>
+    <a href="street.html">Street</a>
+    <a href="architecture.html">Architecture</a>
 
-            <a href="portraits.html">
-              Portraits
-            </a>
+  </div>
 
-            <a href="street.html">
-              Street
-            </a>
-
-            <a href="architecture.html">
-              Architecture
-            </a>
-
-          </div>
-
-        </details>
+</div>
 
 
         <a href="about.html">
           About
         </a>
-
 
         <a href="contact.html">
           Contact
@@ -161,13 +113,11 @@
     </header>
 
 
-    <!-- Quote -->
-
     <section class="home-quote">
 
       <blockquote>
         Photography lets you see the world from a different
-        perspective. This is how I see it, come take a look.
+        point of view. This is how I see it—come take a look.
       </blockquote>
 
     </section>
@@ -176,54 +126,116 @@
 
 
   <!-- =====================================
-       INTRO ANIMATION SCRIPT
+       OPENING PAGE
+  ====================================== -->
+
+  <section class="cover-intro">
+
+    <button
+      class="cover-button"
+      type="button"
+      aria-label="Enter Yasmyna Barakat photography portfolio"
+    >
+
+      <span class="cover-frame">
+
+        <img
+          class="cover-image"
+          src="/DSC00835.JPG"
+          alt="Opening photograph by Yasmyna Barakat"
+        >
+
+        <span
+          class="cover-overlay"
+          aria-hidden="true"
+        ></span>
+
+
+        <span
+          class="cover-title"
+          aria-label="Yasmyna Barakat"
+        >
+          Yasmyna Barakat
+        </span>
+
+
+        <span
+          class="cover-subtitle"
+          aria-label="Photography"
+        >
+          Photography
+        </span>
+
+
+        <span class="cover-enter-text">
+          Click to enter
+        </span>
+
+      </span>
+
+    </button>
+
+  </section>
+
+
+  <!-- =====================================
+       ANIMATION
   ====================================== -->
 
   <script>
     document.addEventListener(
       "DOMContentLoaded",
       function () {
-        const body = document.body;
         const page = document.documentElement;
+        const body = document.body;
+
+        const cover =
+          document.querySelector(".cover-intro");
+
+        const coverButton =
+          document.querySelector(".cover-button");
+
+        const coverImage =
+          document.querySelector(".cover-image");
+
+        const homeImage =
+          document.querySelector(".home-image");
+
+        const title =
+          document.querySelector(".cover-title");
+
+        const subtitle =
+          document.querySelector(".cover-subtitle");
 
         const parameters =
-  new URLSearchParams(window.location.search);
-
-if (parameters.get("intro") === "1") {
-  window.history.replaceState(
-    {},
-    "",
-    window.location.pathname
-  );
-}
-
-        const intro =
-          document.querySelector(".brand-intro");
-
-        const nameElement =
-          document.querySelector(".intro-primary");
-
-        const photographyElement =
-          document.querySelector(".intro-secondary");
+          new URLSearchParams(window.location.search);
 
 
         /*
-          Skip the animation when it has already
-          played during this browser tab.
+          Remove ?intro=1 from the address bar.
         */
 
-        const skipIntro =
-          page.classList.contains("skip-home-intro");
+        if (parameters.get("intro") === "1") {
+          window.history.replaceState(
+            {},
+            "",
+            window.location.pathname
+          );
+        }
 
 
-        if (skipIntro) {
+        /*
+          Skip the intro after it has already played.
+        */
+
+        if (page.classList.contains("skip-cover")) {
           body.classList.add(
             "home-ready",
             "logo-swap"
           );
 
-          if (intro) {
-            intro.remove();
+          if (cover) {
+            cover.remove();
           }
 
           return;
@@ -231,43 +243,34 @@ if (parameters.get("intro") === "1") {
 
 
         /*
-          Show the homepage if an intro element
-          is accidentally missing.
+          Safety fallback.
         */
 
         if (
-          !intro ||
-          !nameElement ||
-          !photographyElement
+          !cover ||
+          !coverButton ||
+          !coverImage ||
+          !title ||
+          !subtitle
         ) {
           body.classList.add(
             "home-ready",
             "logo-swap"
           );
 
+          if (cover) {
+            cover.remove();
+          }
+
           return;
         }
 
 
         /*
-          Remember that the intro has played.
+          Split text into separate letters.
         */
 
-        try {
-          sessionStorage.setItem(
-            "portfolioIntroSeen",
-            "yes"
-          );
-        } catch (error) {
-          console.log("Intro storage is unavailable.");
-        }
-
-
-        /*
-          Separate the words into individual letters.
-        */
-
-        function splitIntoLetters(element) {
+        function createLetters(element) {
           const text = element.textContent.trim();
 
           element.textContent = "";
@@ -278,7 +281,7 @@ if (parameters.get("intro") === "1") {
             const letter =
               document.createElement("span");
 
-            letter.classList.add("intro-letter");
+            letter.classList.add("cover-letter");
 
             letter.setAttribute(
               "aria-hidden",
@@ -301,89 +304,191 @@ if (parameters.get("intro") === "1") {
 
 
         /*
-          Reveal the letters one at a time.
+          Reveal letters one at a time.
         */
 
-        function revealLetters(
-          letters,
-          delay,
-          speed
-        ) {
+        function revealLetters(letters, speed) {
           letters.forEach(function (letter, index) {
             window.setTimeout(function () {
               letter.classList.add("is-visible");
-            }, delay + index * speed);
+            }, index * speed);
           });
         }
 
 
-        const nameLetters =
-          splitIntoLetters(nameElement);
+        const titleLetters =
+          createLetters(title);
 
-        const photographyLetters =
-          splitIntoLetters(photographyElement);
+        const subtitleLetters =
+          createLetters(subtitle);
 
-
-        /*
-          Yasmyna Barakat appears first.
-        */
-
-        revealLetters(
-          nameLetters,
-          120,
-          38
-        );
+        let introStarted = false;
 
 
         /*
-          Photography appears underneath.
+          Begin after both photographs are loaded.
         */
 
-        revealLetters(
-          photographyLetters,
-          790,
-          28
-        );
-
-
-        /*
-          Move the name upward and open the panels.
-        */
-
-        window.setTimeout(function () {
-          body.classList.add("name-to-logo");
-          body.classList.add("intro-leaving");
-        }, 1450);
-
-
-        /*
-          Reveal the homepage content.
-        */
-
-        window.setTimeout(function () {
-          body.classList.add("home-ready");
-        }, 2150);
-
-
-        /*
-          Swap the moving intro name for
-          the real homepage logo.
-        */
-
-        window.setTimeout(function () {
-          body.classList.add("logo-swap");
-        }, 2250);
-
-
-        /*
-          Remove the finished intro.
-        */
-
-        window.setTimeout(function () {
-          if (intro) {
-            intro.remove();
+        function startIntro() {
+          if (introStarted) {
+            return;
           }
-        }, 2650);
+
+          introStarted = true;
+
+          /*
+            Show the photograph before the letters.
+          */
+
+          body.classList.add("cover-image-ready");
+
+
+          /*
+            Yasmyna Barakat.
+          */
+
+          window.setTimeout(function () {
+            revealLetters(titleLetters, 45);
+          }, 500);
+
+
+          /*
+            Photography.
+          */
+
+          window.setTimeout(function () {
+            revealLetters(subtitleLetters, 38);
+          }, 1300);
+
+
+          /*
+            Click instruction.
+          */
+
+          window.setTimeout(function () {
+            body.classList.add("cover-words-ready");
+          }, 2050);
+        }
+
+
+        /*
+          Wait for an image to load or decode.
+        */
+
+        function waitForImage(image) {
+          if (!image) {
+            return Promise.resolve();
+          }
+
+          if (
+            image.complete &&
+            image.naturalWidth > 0
+          ) {
+            if (typeof image.decode === "function") {
+              return image
+                .decode()
+                .catch(function () {});
+            }
+
+            return Promise.resolve();
+          }
+
+          return new Promise(function (resolve) {
+            image.addEventListener(
+              "load",
+              resolve,
+              { once: true }
+            );
+
+            image.addEventListener(
+              "error",
+              resolve,
+              { once: true }
+            );
+          });
+        }
+
+
+        Promise
+          .all([
+            waitForImage(coverImage),
+            waitForImage(homeImage)
+          ])
+          .then(startIntro);
+
+
+        /*
+          Enter the homepage.
+        */
+
+        function enterHomepage() {
+          if (
+            body.classList.contains("entering-home")
+          ) {
+            return;
+          }
+
+          document
+            .querySelectorAll(".cover-letter")
+            .forEach(function (letter) {
+              letter.classList.add("is-visible");
+            });
+
+          body.classList.add("entering-home");
+
+          try {
+            sessionStorage.setItem(
+              "portfolioEntered",
+              "yes"
+            );
+          } catch (error) {
+            console.log("Session storage is unavailable.");
+          }
+
+
+          /*
+            Reveal navigation and quote.
+          */
+
+          window.setTimeout(function () {
+            body.classList.add("home-ready");
+          }, 1250);
+
+
+          /*
+            Replace moving title with real logo.
+          */
+
+          window.setTimeout(function () {
+            body.classList.add("logo-swap");
+          }, 1650);
+
+
+          /*
+            Finish hiding the cover.
+          */
+
+          window.setTimeout(function () {
+            body.classList.add("cover-finished");
+          }, 2050);
+
+
+          /*
+            Remove cover after transitions.
+          */
+
+          window.setTimeout(function () {
+            if (cover) {
+              cover.remove();
+            }
+          }, 2350);
+        }
+
+
+        coverButton.addEventListener(
+          "click",
+          enterHomepage
+        );
       }
     );
   </script>
