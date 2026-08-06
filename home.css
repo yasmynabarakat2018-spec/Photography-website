@@ -16,202 +16,253 @@ body {
 
 body {
   overflow: hidden;
-
-  background: #f4f1ec;
-  color: #171717;
-
+  background: #111;
+  color: white;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 
 /* ========================================
-   WHOLE HOMEPAGE
+   INTRO SCREEN
 ======================================== */
 
-.home-experience {
-  position: relative;
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
 
   width: 100%;
   height: 100vh;
-  min-height: 600px;
 
   overflow: hidden;
+  pointer-events: none;
+}
+
+
+/* Two cream panels covering the homepage */
+
+.intro-panel {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+
+  width: 100%;
+  height: 50%;
+
+  background: #f2efe9;
+
+  transition:
+    transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+
+  will-change: transform;
+}
+
+.intro-panel-top {
+  top: 0;
+}
+
+.intro-panel-bottom {
+  bottom: 0;
+}
+
+
+/* Panels open when the intro finishes */
+
+body.intro-leaving .intro-panel-top {
+  transform: translateY(-101%);
+}
+
+body.intro-leaving .intro-panel-bottom {
+  transform: translateY(101%);
 }
 
 
 /* ========================================
-   FIRST-PAGE NAME
+   INTRO WORDS
 ======================================== */
 
-.intro-name {
-  position: absolute;
-  top: 32px;
+.intro-brand {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+
+/* Yasmyna Barakat starts small in the centre */
+
+.intro-primary {
+  position: fixed;
+  top: calc(50% - 15px);
   left: 50%;
-  z-index: 30;
+  z-index: 3;
 
   color: #171717;
 
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-style: normal;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 4px;
+  line-height: 1;
 
   text-align: center;
-  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
 
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 
   transition:
-    opacity 0.4s ease,
-    transform 0.6s ease;
+    top 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.7s ease,
+    font-size 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    font-weight 0.7s ease,
+    letter-spacing 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+
+  will-change:
+    top,
+    transform,
+    font-size;
 }
 
 
-/* ========================================
-   YEAR
-======================================== */
+/* Photography starts below the name */
 
-.intro-year {
-  position: absolute;
-  bottom: 24px;
+.intro-secondary {
+  position: fixed;
+  top: calc(50% + 18px);
   left: 50%;
-  z-index: 30;
-
-  margin: 0;
+  z-index: 3;
 
   color: #171717;
 
   font-family: Arial, Helvetica, sans-serif;
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.3em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1;
 
-  transform: translateX(-50%);
-
-  transition:
-    opacity 0.4s ease,
-    transform 0.6s ease;
-}
-
-
-/* ========================================
-   INITIAL IMAGE SIZE
-======================================== */
-
-:root {
-  --initial-image-width: min(72vw, 1080px);
-  --initial-image-height: min(60vh, 590px);
-  --frame-size: 18px;
-}
-
-
-/* ========================================
-   COLOURED BORDER
-======================================== */
-
-.gradient-frame {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-
-  width: calc(
-    var(--initial-image-width) + var(--frame-size)
-  );
-
-  height: calc(
-    var(--initial-image-height) + var(--frame-size)
-  );
-
-  background:
-    linear-gradient(
-      135deg,
-      #a8aea8,
-      #8e9c98,
-      #aaa19b,
-      #8b8a84
-    );
-
-  background-size: 300% 300%;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
 
   transform: translate(-50%, -50%);
 
-  animation: frame-movement 9s ease infinite;
-
   transition:
-    opacity 0.6s ease,
-    transform 0.9s ease;
-}
-
-@keyframes frame-movement {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+    opacity 0.65s ease,
+    filter 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
 /* ========================================
-   PHOTOGRAPH CONTAINER
+   LETTER-BY-LETTER REVEAL
 ======================================== */
 
-.photo-stage {
+.intro-primary .intro-letter,
+.intro-secondary .intro-letter {
+  display: inline-block;
+
+  opacity: 0;
+  filter: blur(5px);
+
+  transform:
+    translateY(8px)
+    rotateX(-70deg);
+
+  transform-origin: center bottom;
+
+  transition:
+    opacity 0.45s ease,
+    filter 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* JavaScript adds this class to each letter */
+
+.intro-letter.is-visible {
+  opacity: 1;
+  filter: blur(0);
+
+  transform:
+    translateY(0)
+    rotateX(0);
+}
+
+
+/* Space between Yasmyna and Barakat */
+
+.intro-letter.space {
+  width: 0.65em;
+}
+
+
+/* ========================================
+   MOVE NAME INTO HOMEPAGE LOGO
+======================================== */
+
+/*
+  These values match .home-logo exactly.
+  This makes the animated name land in the
+  correct homepage position.
+*/
+
+body.name-to-logo .intro-primary {
+  top: 24px;
+
+  color: white;
+
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  transform: translate(-50%, 0);
+}
+
+
+/* Photography fades and disappears */
+
+body.name-to-logo .intro-secondary {
+  opacity: 0;
+  filter: blur(7px);
+
+  transform:
+    translate(-50%, -80%)
+    scale(0.94);
+}
+
+
+/* The animated name fades after reaching the logo */
+
+body.logo-swap .intro-primary {
+  opacity: 0;
+}
+
+
+/* ========================================
+   FULL-SCREEN HOMEPAGE
+======================================== */
+
+.portfolio-home {
   position: fixed;
+  inset: 0;
 
-  top: calc(
-    50% - (var(--initial-image-height) / 2)
-  );
-
-  left: calc(
-    50% - (var(--initial-image-width) / 2)
-  );
-
-  z-index: 10;
-
-  width: var(--initial-image-width);
-  height: var(--initial-image-height);
+  width: 100%;
+  height: 100vh;
 
   overflow: hidden;
-
-  background: #181818;
-
-  box-shadow:
-    0 22px 60px rgba(0, 0, 0, 0.18);
-
-  transform: none;
-
-  transition:
-    top 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-    left 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-    width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-    height 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-    box-shadow 0.7s ease;
-
-  will-change:
-    top,
-    left,
-    width,
-    height;
-
-  backface-visibility: hidden;
+  background: #111;
 }
 
 
-/* ========================================
-   PHOTOGRAPH
-======================================== */
+/* Main photograph */
 
-.hero-image {
+.home-image {
   position: absolute;
   inset: 0;
 
@@ -223,132 +274,50 @@ body {
   object-fit: cover;
   object-position: center;
 
-  transform: translateZ(0);
+  transform: scale(1.08);
 
-  backface-visibility: hidden;
+  transition:
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform;
+}
+
+
+/* Photograph slowly settles while panels open */
+
+body.intro-leaving .home-image {
+  transform: scale(1);
 }
 
 
 /* Dark layer over the photograph */
 
-.hero-shade {
+.home-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
 
-  background: rgba(0, 0, 0, 0.28);
-
-  transition: background 0.8s ease;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.48),
+      rgba(0, 0, 0, 0.08) 48%,
+      rgba(0, 0, 0, 0.36)
+    );
 }
 
 
 /* ========================================
-   FIRST-PAGE TEXT
+   HOMEPAGE HEADER
 ======================================== */
 
-.intro-content {
-  position: relative;
-  z-index: 5;
-
-  width: 100%;
-  height: 100%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  padding: 30px;
-
-  color: white;
-  text-align: center;
-
-  transition:
-    opacity 0.4s ease,
-    transform 0.7s ease;
-}
-
-.intro-label {
-  margin: 0 0 14px;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.35em;
-
-  text-transform: uppercase;
-}
-
-.intro-title {
-  margin: 0;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 5vw, 72px);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1;
-
-  text-transform: uppercase;
-}
-
-
-/* ========================================
-   VIEW BUTTON
-======================================== */
-
-.view-button {
-  margin-top: 34px;
-  padding: 12px 25px;
-
-  border: 1px solid white;
-
-  background: rgba(0, 0, 0, 0.35);
-  color: white;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-
-  text-transform: uppercase;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    opacity 0.35s ease;
-}
-
-.view-button:hover {
-  background: white;
-  color: #171717;
-}
-
-.view-button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 5px;
-}
-
-.view-button:disabled {
-  cursor: default;
-}
-
-
-/* ========================================
-   FINAL HOMEPAGE HEADER
-   CENTRED LIKE THE OTHER PAGES
-======================================== */
-
-.final-header {
+.home-header {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 40;
+  z-index: 20;
 
   width: 100%;
-
-  display: block;
 
   padding: 24px 20px 0;
 
@@ -356,20 +325,14 @@ body {
   text-align: center;
 
   opacity: 0;
-  visibility: hidden;
 
-  transform: translateY(-15px);
-
-  transition:
-    opacity 0.65s ease,
-    transform 0.65s ease,
-    visibility 0.65s ease;
+  transition: opacity 0.65s ease;
 }
 
 
-/* Final Yasmyna Barakat name */
+/* Final Yasmyna Barakat logo */
 
-.final-logo {
+.home-logo {
   display: inline-block;
 
   color: white;
@@ -384,12 +347,18 @@ body {
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
 }
 
 
-/* Final navigation */
+/* ========================================
+   HOMEPAGE NAVIGATION
+======================================== */
 
-.final-navigation {
+.home-navigation {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -397,11 +366,17 @@ body {
   gap: 28px;
 
   margin-top: 16px;
-  margin-left: 0;
+
+  opacity: 0;
+  transform: translateY(-8px);
+
+  transition:
+    opacity 0.7s ease 0.15s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
 }
 
-.final-navigation a,
-.final-dropdown summary {
+.home-navigation a,
+.home-dropdown summary {
   color: white;
 
   font-family: Arial, Helvetica, sans-serif;
@@ -418,8 +393,8 @@ body {
   transition: opacity 0.2s ease;
 }
 
-.final-navigation a:hover,
-.final-dropdown summary:hover {
+.home-navigation a:hover,
+.home-dropdown summary:hover {
   opacity: 0.65;
 }
 
@@ -428,181 +403,113 @@ body {
    COLLECTIONS DROPDOWN
 ======================================== */
 
-.final-dropdown {
+.home-dropdown {
   position: relative;
-
   text-align: center;
 }
 
-.final-dropdown summary {
+.home-dropdown summary {
   list-style: none;
 }
 
-.final-dropdown summary::-webkit-details-marker {
+.home-dropdown summary::-webkit-details-marker {
   display: none;
 }
 
-.final-dropdown-menu {
+.home-dropdown-menu {
   position: absolute;
   top: 25px;
   left: 50%;
-  z-index: 50;
+  z-index: 30;
 
   min-width: 155px;
   padding: 8px;
 
   background: rgba(0, 0, 0, 0.78);
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.2);
 
   backdrop-filter: blur(8px);
 
   transform: translateX(-50%);
 }
 
-.final-dropdown-menu a {
+.home-dropdown-menu a {
   display: block;
 
   padding: 9px 12px;
 
   color: white;
-
   white-space: nowrap;
 }
 
-.final-dropdown-menu a:hover {
+.home-dropdown-menu a:hover {
   background: rgba(255, 255, 255, 0.12);
   opacity: 1;
 }
 
 
 /* ========================================
-   FINAL HOMEPAGE TEXT
+   CENTRED QUOTE
 ======================================== */
 
-.final-text {
+.home-quote {
   position: absolute;
-  left: 42px;
-  bottom: 42px;
-  z-index: 35;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+
+  width: min(84%, 760px);
 
   color: white;
+  text-align: center;
 
   opacity: 0;
-  visibility: hidden;
 
-  transform: translateY(18px);
+  transform:
+    translate(-50%, -42%);
 
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease,
-    visibility 0.7s ease;
+    opacity 1s ease 0.2s,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
-.final-text p {
-  margin: 0 0 10px;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-.final-text h2 {
+.home-quote blockquote {
   margin: 0;
 
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(42px, 7vw, 100px);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 2vw, 25px);
+  font-style: normal;
   font-weight: 400;
-  line-height: 0.9;
+  letter-spacing: 0.08em;
+  line-height: 1.65;
 }
 
 
 /* ========================================
-   STEP 1
-   EXPAND INTO WIDE SCREEN
+   REVEAL THE FINISHED HOMEPAGE
 ======================================== */
 
-body.is-widescreen .gradient-frame {
-  opacity: 0;
-}
-
-body.is-widescreen .intro-name {
-  opacity: 0;
-
-  transform: translate(-50%, -15px);
-}
-
-body.is-widescreen .intro-year {
-  opacity: 0;
-
-  transform: translate(-50%, 15px);
-}
-
-body.is-widescreen .intro-content {
-  opacity: 0;
-
-  transform: scale(0.97);
-}
-
-body.is-widescreen .photo-stage {
-  top: 35px;
-  left: 35px;
-
-  width: calc(100vw - 70px);
-  height: calc(100vh - 70px);
-
-  box-shadow: none;
-}
-
-body.is-widescreen .hero-shade {
-  background: rgba(0, 0, 0, 0.15);
-}
-
-
-/* ========================================
-   STEP 2
-   FILL THE BROWSER
-======================================== */
-
-body.is-fullscreen .photo-stage {
-  top: 0;
-  left: 0;
-
-  width: 100vw;
-  height: 100vh;
-}
-
-body.is-fullscreen .hero-shade {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.42),
-      rgba(0, 0, 0, 0.04) 48%,
-      rgba(0, 0, 0, 0.34)
-    );
-}
-
-
-/* ========================================
-   STEP 3
-   SHOW HOMEPAGE TEXT AND NAVIGATION
-======================================== */
-
-body.site-ready .final-header {
+body.home-ready .home-header {
   opacity: 1;
-  visibility: visible;
+}
 
+body.home-ready .home-logo {
+  opacity: 1;
+}
+
+body.home-ready .home-navigation {
+  opacity: 1;
   transform: translateY(0);
 }
 
-body.site-ready .final-text {
+body.home-ready .home-quote {
   opacity: 1;
-  visibility: visible;
 
-  transform: translateY(0);
+  transform:
+    translate(-50%, -50%);
 }
 
 
@@ -611,27 +518,12 @@ body.site-ready .final-text {
 ======================================== */
 
 @media (max-width: 900px) {
-  :root {
-    --initial-image-width: 84vw;
-    --initial-image-height: 62vh;
-    --frame-size: 16px;
-  }
-
-  .final-header {
-    padding: 22px 20px 0;
-  }
-
-  .final-logo {
-    font-size: 19px;
-  }
-
-  .final-navigation {
+  .home-navigation {
     gap: 20px;
   }
 
-  .final-text {
-    left: 25px;
-    bottom: 30px;
+  .home-quote {
+    width: 82%;
   }
 }
 
@@ -641,68 +533,58 @@ body.site-ready .final-text {
 ======================================== */
 
 @media (max-width: 650px) {
-  :root {
-    --initial-image-width: 88vw;
-    --initial-image-height: 58vh;
-    --frame-size: 12px;
+  .intro-primary {
+    top: calc(50% - 13px);
+
+    font-size: 12px;
+    letter-spacing: 2.5px;
   }
 
-  .home-experience {
-    min-height: 500px;
+  .intro-secondary {
+    top: calc(50% + 15px);
+
+    font-size: 8px;
+    letter-spacing: 2.5px;
   }
 
-  .intro-name {
-    top: 23px;
+  body.name-to-logo .intro-primary {
+    top: 20px;
 
-    width: 90%;
+    font-size: 18px;
+    letter-spacing: 2px;
 
-    font-size: 10px;
-    letter-spacing: 0.22em;
-
-    white-space: normal;
+    transform: translate(-50%, 0);
   }
 
-  .intro-year {
-    bottom: 18px;
+  .home-header {
+    padding: 20px 14px 0;
   }
 
-  .intro-title {
-    font-size: clamp(30px, 10vw, 50px);
-  }
-
-  body.is-widescreen .photo-stage {
-    top: 12px;
-    left: 12px;
-
-    width: calc(100vw - 24px);
-    height: calc(100vh - 24px);
-  }
-
-  .final-header {
-    padding: 20px 15px 0;
-  }
-
-  .final-logo {
-    font-size: 16px;
+  .home-logo {
+    font-size: 18px;
     letter-spacing: 2px;
   }
 
-  .final-navigation {
+  .home-navigation {
     flex-wrap: wrap;
 
     gap: 11px 17px;
 
-    margin-top: 13px;
+    margin-top: 14px;
   }
 
-  .final-navigation a,
-  .final-dropdown summary {
+  .home-navigation a,
+  .home-dropdown summary {
     font-size: 9px;
   }
 
-  .final-text {
-    left: 22px;
-    bottom: 24px;
+  .home-quote {
+    width: 84%;
+  }
+
+  .home-quote blockquote {
+    font-size: 16px;
+    line-height: 1.6;
   }
 }
 
@@ -718,4 +600,45 @@ body.site-ready .final-text {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+
+  .brand-intro {
+    display: none;
+  }
+
+  .home-image {
+    transform: scale(1);
+  }
+
+  .home-header,
+  .home-logo,
+  .home-navigation,
+  .home-quote {
+    opacity: 1;
+  }
+
+  .home-navigation {
+    transform: none;
+  }
+
+  .home-quote {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.intro-primary .intro-letter,
+.intro-secondary .intro-letter {
+  transition:
+    opacity 0.2s ease,
+    filter 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-panel {
+  transition:
+    transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+body.name-to-logo .intro-secondary {
+  opacity: 0;
+  visibility: hidden;
 }

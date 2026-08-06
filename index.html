@@ -16,96 +16,94 @@
 
 <body>
 
-  <main class="home-experience">
+  <!-- =====================================
+       INTRO SCREEN
+  ====================================== -->
 
-    <!-- Initial landing-page name -->
+  <div class="brand-intro" aria-hidden="true">
 
-    <a class="intro-name" href="index.html">
-      Yasmyna Barakat
-    </a>
+    <!-- Cream panels that open during transition -->
+
+    <div class="intro-panel intro-panel-top"></div>
+
+    <div class="intro-panel intro-panel-bottom"></div>
 
 
-    <!-- Coloured border behind the image -->
+    <!-- Animated intro words -->
+
+    <div class="intro-brand">
+
+      <div
+        class="intro-primary"
+        aria-label="Yasmyna Barakat"
+      >
+        Yasmyna Barakat
+      </div>
+
+      <div
+        class="intro-secondary"
+        aria-label="Photography"
+      >
+        Photography
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       FINAL HOMEPAGE
+  ====================================== -->
+
+  <main class="portfolio-home">
+
+    <!-- Background photograph -->
+
+    <img
+      class="home-image"
+      src="/DSC00835.JPG"
+      alt="Featured photograph by Yasmyna Barakat"
+    >
+
+
+    <!-- Dark layer over the photograph -->
 
     <div
-      class="gradient-frame"
+      class="home-overlay"
       aria-hidden="true"
     ></div>
 
 
-    <!-- The same photograph is used throughout the animation -->
+    <!-- Homepage header -->
 
-    <section class="photo-stage">
+    <header class="home-header">
 
-      <img
-        class="hero-image"
-        src="/images/DSC00835.JPG"
-        alt="Featured photograph by Yasmyna Barakat"
+      <a
+        class="home-logo"
+        href="index.html"
       >
-
-      <div
-        class="hero-shade"
-        aria-hidden="true"
-      ></div>
-
-
-      <!-- Initial landing-page text -->
-
-      <div class="intro-content">
-
-        <p class="intro-label">
-          Selected work
-        </p>
-
-        <h1 class="intro-title">
-          Photography
-        </h1>
-
-        <button
-          class="view-button"
-          type="button"
-          aria-label="Enter photography website"
-        >
-          View
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- Initial landing-page year -->
-
-    <p class="intro-year">
-      © 2026
-    </p>
-
-
-    <!-- Final full-screen homepage navigation -->
-
-    <header class="final-header">
-
-      <a class="final-logo" href="index.html">
         Yasmyna Barakat
       </a>
 
+
       <nav
-        class="final-navigation"
+        class="home-navigation"
         aria-label="Main navigation"
       >
 
-       <a href="index.html#home">
-         Home
-       </a>
-  
+        <a href="index.html">
+          Home
+        </a>
 
-        <details class="final-dropdown">
+
+        <details class="home-dropdown">
 
           <summary>
             Collections
           </summary>
 
-          <div class="final-dropdown-menu">
+          <div class="home-dropdown-menu">
 
             <a href="portraits.html">
               Portraits
@@ -123,6 +121,7 @@
 
         </details>
 
+
         <a href="about.html">
           About
         </a>
@@ -136,83 +135,164 @@
     </header>
 
 
-    <!-- Optional text shown on final homepage -->
+    <!-- Centred quote -->
 
-    <div class="final-text">
+    <section class="home-quote">
 
-      <p>
-        Selected photographic work
-      </p>
+      <blockquote>
+        Photography allows you to see the world through someone else's persective... 
+        This is how I see it, come take a look.
+      </blockquote>
 
-      <h2>
-        Photography
-      </h2>
-
-    </div>
+    </section>
 
   </main>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const viewButton = document.querySelector(".view-button");
 
-    let animationStarted = false;
+  <!-- =====================================
+       INTRO ANIMATION
+  ====================================== -->
 
-    function showFinishedHomepage() {
-      document.body.classList.add(
-        "is-widescreen",
-        "is-fullscreen",
-        "site-ready"
-      );
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const body = document.body;
 
-      animationStarted = true;
+      const intro =
+        document.querySelector(".brand-intro");
 
-      if (viewButton) {
-        viewButton.disabled = true;
-      }
-    }
+      const nameElement =
+        document.querySelector(".intro-primary");
 
-    /* Open the finished homepage when the URL ends in #home */
-    if (window.location.hash === "#home") {
-      showFinishedHomepage();
-    }
+      const photographyElement =
+        document.querySelector(".intro-secondary");
 
-    /* Also respond when Home is clicked on the same page */
-    window.addEventListener("hashchange", function () {
-      if (window.location.hash === "#home") {
-        showFinishedHomepage();
-      }
-    });
 
-    if (!viewButton) {
-      return;
-    }
-
-    viewButton.addEventListener("click", function () {
-      if (animationStarted) {
+      if (!intro || !nameElement || !photographyElement) {
+        console.error("The intro elements could not be found.");
         return;
       }
 
-      animationStarted = true;
 
-      viewButton.textContent = "Opening";
-      viewButton.disabled = true;
+      /*
+        Separate a word into individual letters.
+      */
 
-      document.body.classList.add("is-widescreen");
+      function splitIntoLetters(element) {
+        const text = element.textContent.trim();
+
+        element.textContent = "";
+
+        const letters = [];
+
+        Array.from(text).forEach(function (character) {
+          const letter =
+            document.createElement("span");
+
+          letter.classList.add("intro-letter");
+
+          letter.setAttribute(
+            "aria-hidden",
+            "true"
+          );
+
+          if (character === " ") {
+            letter.classList.add("space");
+            letter.innerHTML = "&nbsp;";
+          } else {
+            letter.textContent = character;
+          }
+
+          element.appendChild(letter);
+          letters.push(letter);
+        });
+
+        return letters;
+      }
+
+
+      /*
+        Reveal letters one at a time.
+      */
+
+      function revealLetters(letters, delay, speed) {
+        letters.forEach(function (letter, index) {
+          window.setTimeout(function () {
+            letter.classList.add("is-visible");
+          }, delay + index * speed);
+        });
+      }
+
+
+      const nameLetters =
+        splitIntoLetters(nameElement);
+
+      const photographyLetters =
+        splitIntoLetters(photographyElement);
+
+
+      /*
+        1. Yasmyna Barakat appears first.
+      */
+
+      revealLetters(
+        nameLetters,
+        100,
+        35
+      );
+
+
+      /*
+        2. Photography appears quickly.
+      */
+
+      revealLetters(
+        photographyLetters,
+        700,
+        22
+      );
+
+
+      /*
+        3. Photography disappears,
+        the panels open, and the name
+        moves toward the homepage logo.
+      */
 
       window.setTimeout(function () {
-        document.body.classList.add("is-fullscreen");
-      }, 850);
+        body.classList.add("name-to-logo");
+        body.classList.add("intro-leaving");
+      }, 1250);
+
+
+      /*
+        4. Show the homepage navigation
+        and the centred quote.
+      */
 
       window.setTimeout(function () {
-        document.body.classList.add("site-ready");
+        body.classList.add("home-ready");
+      }, 2150);
 
-        /* Update the URL without reloading the page */
-        history.replaceState(null, "", "index.html#home");
-      }, 1850);
+
+      /*
+        5. Replace the animated name
+        with the real homepage logo.
+      */
+
+      window.setTimeout(function () {
+        body.classList.add("logo-swap");
+      }, 2350);
+
+
+      /*
+        6. Remove the finished intro.
+      */
+
+      window.setTimeout(function () {
+        intro.remove();
+      }, 2800);
     });
-  });
-</script>
+  </script>
 
 </body>
 

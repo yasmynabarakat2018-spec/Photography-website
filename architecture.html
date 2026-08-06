@@ -9,115 +9,189 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>Architecture — Yasmyna Barakat</title>
+  <title>Architecture | Yasmyna Barakat</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <!-- Same header as the homepage -->
+  <!-- =====================================
+       HEADER
+  ====================================== -->
 
   <header class="site-header">
-    <a class="site-name" href="index.html">
+
+    <a
+      class="site-name"
+      href="index.html"
+    >
       Yasmyna Barakat
     </a>
 
-    <nav class="navigation">
-        <a href="index.html#home">
-         Home
-       </a>
+    <nav
+      class="navigation"
+      aria-label="Main navigation"
+    >
+
+      <a href="index.html">
+        Home
+      </a>
 
       <details class="dropdown">
-        <summary>Collections ▾</summary>
+
+        <summary>
+          Collections ▾
+        </summary>
 
         <div class="dropdown-menu">
-          <a href="portraits.html">Portraits</a>
-          <a href="street.html">Street</a>
-          <a href="architecture.html">Architecture</a>
+
+          <a href="portraits.html">
+            Portraits
+          </a>
+
+          <a href="street.html">
+            Street
+          </a>
+
+          <a href="architecture.html">
+            Architecture
+          </a>
+
         </div>
+
       </details>
 
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="about.html">
+        About
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
     </nav>
+
   </header>
 
-  <main class="collection-page">
 
-    <!-- Large opening photograph -->
+  <!-- =====================================
+       LARGE ANIMATED IMAGE
+  ====================================== -->
+
+  <main>
 
     <section class="collection-hero">
+
       <img
         class="collection-hero-image"
-        src="/images/DSC00835.JPG"
-        alt="Portrait photography collection"
+        src="./images/Echoed Openings.jpg"
+        alt="Architecture photograph titled Echoed Openings"
       >
 
-      <div class="collection-overlay"></div>
+      <div
+        class="collection-hero-overlay"
+        aria-hidden="true"
+      ></div>
 
-      <div class="collection-title">
-        <h1>ARCHITECTURE</h1>
+      <div class="collection-hero-copy">
+
+        <p class="collection-hero-label">
+          Selected work
+        </p>
+
+        <h1 class="collection-hero-title">
+          Architecture
+        </h1>
+
+        <p class="collection-hero-subtitle">
+          Form, repetition, light and the spaces around us.
+        </p>
+
+      </div>
+
+      <a
+        class="collection-scroll"
+        href="#architecture-work"
+      >
+        Explore
+      </a>
+
+    </section>
+
+
+    <!-- =====================================
+         EXISTING COLLECTION LAYOUT
+    ====================================== -->
+
+    <section
+      class="collection-content"
+      id="architecture-work"
+    >
+
+      <div class="collection-introduction">
+
+        <h2>
+          Architecture
+        </h2>
 
         <p>
-         Facades, rythym and repetion
+          Architecture is about more than buildings. This
+          collection looks at shape, repetition, light and
+          the way spaces guide how we move and feel.
         </p>
+
+      </div>
+
+
+      <!-- =================================
+           IMAGE GRID
+
+           Copy and paste more figure blocks
+           inside this section for your other
+           photographs.
+      ================================== -->
+
+      <div class="collection-grid">
+
+        <figure
+          class="gallery-item"
+          tabindex="0"
+        >
+
+          <img
+            src="./images/Echoed Openings.jpg"
+            alt="Echoed Openings"
+          >
+
+          <figcaption class="image-caption">
+            Echoed Openings
+          </figcaption>
+
+        </figure>
+
+
+        <!-- Paste your other gallery figures below this line -->
+
+
       </div>
 
     </section>
 
-    <!-- Description -->
-
-    <section class="collection-description">
-      <p> A collection documenting how architecture connects people to their surroundings...
-      </p>
-    </section>
-<section class="collection-grid">
-
-  <figure class="gallery-item" tabindex="0">
-    <img
-      src="./images/Rhythmic Lattice.jpg"
-      alt="Ryhtmic Lattice"
-    >
-    <figcaption class="image-caption">
-      Rhytmic Lattice
-    </figcaption>
-  </figure>
-    
-<figure class="gallery-item" tabindex="0">
-        <img
-          src="/images/Echoed Openings.jpg"
-          alt="Street photograph"
-        >
-
-        <figcaption class="image-caption">
-          Echoed Openings
-        </figcaption>
-      </figure>
-
-  <figure class="gallery-item" tabindex="0">
-    <img
-      src="/images/DSC00586.JPG"
-      alt="Portrait in an urban environment"
-    >
-    <figcaption class="image-caption">
-      City Portrait
-    </figcaption>
-  </figure>
-
-  <figure class="gallery-item" tabindex="0">
-    <img
-      src="/images/DSC00651.JPG"
-      alt="Black-and-white portrait"
-    >
-    <figcaption class="image-caption">
-      Quiet Moment
-    </figcaption>
-  </figure>
-
-</section>
-
   </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <p>
+      © Yasmyna Barakat Photography
+    </p>
+
+  </footer>
 
 </body>
 
