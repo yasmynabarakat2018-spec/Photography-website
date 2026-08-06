@@ -49,7 +49,8 @@ body {
   width: 100%;
   height: 50%;
 
-  background: #f2efe9;
+  background: rgba(242, 239, 233, 0.55);
+  backdrop-filter: blur(3px);
 
   transition:
     transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
@@ -641,4 +642,300 @@ body.home-ready .home-quote {
 body.name-to-logo .intro-secondary {
   opacity: 0;
   visibility: hidden;
+}
+
+/* ========================================
+   SMOOTHER HOMEPAGE INTRO
+======================================== */
+
+.intro-panel {
+  transition:
+    transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+
+/* Larger Yasmyna Barakat */
+
+.intro-primary {
+  top: 24px;
+
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  transform:
+    translate(-50%, calc(50vh - 36px))
+    scale(0.9);
+
+  transform-origin: center top;
+
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease,
+    opacity 0.25s ease;
+}
+
+
+/* Larger Photography text */
+
+.intro-secondary {
+  top: calc(50% + 27px);
+
+  font-size: 12px;
+  letter-spacing: 3.5px;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Faster, smoother letters */
+
+.intro-primary .intro-letter,
+.intro-secondary .intro-letter {
+  opacity: 0;
+  filter: none;
+
+  transform: translateY(6px);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-letter.is-visible {
+  opacity: 1;
+  filter: none;
+
+  transform: translateY(0);
+}
+
+
+/* Move name into final logo position */
+
+body.name-to-logo .intro-primary {
+  top: 24px;
+
+  color: white;
+
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  transform:
+    translate(-50%, 0)
+    scale(1);
+}
+
+body.name-to-logo .intro-secondary {
+  opacity: 0;
+
+  filter: none;
+
+  transform:
+    translate(-50%, -65%)
+    scale(0.97);
+}
+
+
+/* Smoother photograph movement */
+
+.home-image {
+  transform: scale(1.04);
+
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.intro-leaving .home-image {
+  transform: scale(1);
+}
+
+
+/* Prevent the logo appearing twice */
+
+.home-logo {
+  opacity: 0;
+}
+
+body.home-ready .home-logo {
+  opacity: 0;
+}
+
+body.logo-swap .home-logo {
+  opacity: 1;
+}
+
+body.logo-swap .intro-primary {
+  opacity: 0;
+}
+
+
+/* Skip intro after it has already played */
+
+html.skip-home-intro .brand-intro {
+  display: none !important;
+}
+
+html.skip-home-intro .home-image {
+  transform: scale(1);
+}
+
+html.skip-home-intro .home-header,
+html.skip-home-intro .home-logo,
+html.skip-home-intro .home-navigation,
+html.skip-home-intro .home-quote {
+  opacity: 1;
+}
+
+html.skip-home-intro .home-navigation {
+  transform: translateY(0);
+}
+
+html.skip-home-intro .home-quote {
+  transform: translate(-50%, -50%);
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .intro-primary {
+    top: 20px;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    transform:
+      translate(-50%, calc(50vh - 31px))
+      scale(1);
+  }
+
+  .intro-secondary {
+    top: calc(50% + 24px);
+
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  body.name-to-logo .intro-primary {
+    top: 20px;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Bigger intro name */
+
+.intro-primary {
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+/* Bigger Photography text */
+
+.intro-secondary {
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+/* Keep the final homepage logo bigger too */
+
+.home-logo {
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+/* Make the animated name match the final logo */
+
+body.name-to-logo .intro-primary {
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+/* Mobile sizes */
+
+@media (max-width: 650px) {
+  .intro-primary {
+    font-size: 21px;
+    letter-spacing: 2.5px;
+  }
+
+  .intro-secondary {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .home-logo {
+    font-size: 21px;
+    letter-spacing: 2.5px;
+  }
+
+  body.name-to-logo .intro-primary {
+    font-size: 21px;
+    letter-spacing: 2.5px;
+  }
+}
+
+/* Bigger homepage navigation */
+
+.home-navigation a,
+.home-dropdown summary {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* Bigger dropdown links */
+
+.home-dropdown-menu a {
+  font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .home-navigation a,
+  .home-dropdown summary {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+  }
+
+  .home-dropdown-menu a {
+    font-size: 10px;
+  }
+}
+
+/* Show the homepage image during the opening */
+
+.portfolio-home {
+  background: #111;
+}
+
+.home-image {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Make the opening panels slightly transparent */
+
+.intro-panel {
+  background: rgba(242, 239, 233, 0.82);
+  backdrop-filter: blur(3px);
+}
+
+/* Keep the intro writing clearly visible */
+
+.intro-primary,
+.intro-secondary {
+  color: #171717;
+}
+
+/* Remove the blur as the panels open */
+
+body.intro-leaving .intro-panel {
+  backdrop-filter: blur(0);
 }

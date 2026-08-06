@@ -11,8 +11,42 @@
 
   <title>Yasmyna Barakat Photography</title>
 
+  <link
+  rel="preload"
+  as="image"
+  href="./images/homepage.jpg"
+>
+
   <link rel="stylesheet" href="./home.css">
+
+
+  <!-- Skip the intro after it has already played -->
+
+  <script>
+  try {
+    const parameters =
+      new URLSearchParams(window.location.search);
+
+    const restartIntro =
+      parameters.get("intro") === "1";
+
+    if (restartIntro) {
+      sessionStorage.removeItem("portfolioIntroSeen");
+    } else if (
+      sessionStorage.getItem("portfolioIntroSeen") === "yes"
+    ) {
+      document.documentElement.classList.add(
+        "skip-home-intro"
+      );
+    }
+  } catch (error) {
+    console.log("Intro storage is unavailable.");
+  }
+</script>
+
+  
 </head>
+
 
 <body>
 
@@ -22,14 +56,10 @@
 
   <div class="brand-intro" aria-hidden="true">
 
-    <!-- Cream panels that open during transition -->
-
     <div class="intro-panel intro-panel-top"></div>
 
     <div class="intro-panel intro-panel-bottom"></div>
 
-
-    <!-- Animated intro words -->
 
     <div class="intro-brand">
 
@@ -39,6 +69,7 @@
       >
         Yasmyna Barakat
       </div>
+
 
       <div
         class="intro-secondary"
@@ -53,12 +84,10 @@
 
 
   <!-- =====================================
-       FINAL HOMEPAGE
+       HOMEPAGE
   ====================================== -->
 
   <main class="portfolio-home">
-
-    <!-- Background photograph -->
 
     <img
       class="home-image"
@@ -67,24 +96,19 @@
     >
 
 
-    <!-- Dark layer over the photograph -->
-
     <div
       class="home-overlay"
       aria-hidden="true"
     ></div>
 
 
-    <!-- Homepage header -->
+    <!-- Header -->
 
     <header class="home-header">
 
-      <a
-        class="home-logo"
-        href="index.html"
-      >
-        Yasmyna Barakat
-      </a>
+     <a class="home-logo" href="index.html?intro=1">
+      Yasmyna Barakat
+    </a>
 
 
       <nav
@@ -102,6 +126,7 @@
           <summary>
             Collections
           </summary>
+
 
           <div class="home-dropdown-menu">
 
@@ -126,6 +151,7 @@
           About
         </a>
 
+
         <a href="contact.html">
           Contact
         </a>
@@ -135,13 +161,13 @@
     </header>
 
 
-    <!-- Centred quote -->
+    <!-- Quote -->
 
     <section class="home-quote">
 
       <blockquote>
-        Photography allows you to see the world through someone else's persective... 
-        This is how I see it, come take a look.
+        Photography lets you see the world from a different
+        perspective. This is how I see it, come take a look.
       </blockquote>
 
     </section>
@@ -150,148 +176,216 @@
 
 
   <!-- =====================================
-       INTRO ANIMATION
+       INTRO ANIMATION SCRIPT
   ====================================== -->
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const body = document.body;
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        const body = document.body;
+        const page = document.documentElement;
 
-      const intro =
-        document.querySelector(".brand-intro");
+        const parameters =
+  new URLSearchParams(window.location.search);
 
-      const nameElement =
-        document.querySelector(".intro-primary");
+if (parameters.get("intro") === "1") {
+  window.history.replaceState(
+    {},
+    "",
+    window.location.pathname
+  );
+}
 
-      const photographyElement =
-        document.querySelector(".intro-secondary");
+        const intro =
+          document.querySelector(".brand-intro");
+
+        const nameElement =
+          document.querySelector(".intro-primary");
+
+        const photographyElement =
+          document.querySelector(".intro-secondary");
 
 
-      if (!intro || !nameElement || !photographyElement) {
-        console.error("The intro elements could not be found.");
-        return;
-      }
+        /*
+          Skip the animation when it has already
+          played during this browser tab.
+        */
+
+        const skipIntro =
+          page.classList.contains("skip-home-intro");
 
 
-      /*
-        Separate a word into individual letters.
-      */
-
-      function splitIntoLetters(element) {
-        const text = element.textContent.trim();
-
-        element.textContent = "";
-
-        const letters = [];
-
-        Array.from(text).forEach(function (character) {
-          const letter =
-            document.createElement("span");
-
-          letter.classList.add("intro-letter");
-
-          letter.setAttribute(
-            "aria-hidden",
-            "true"
+        if (skipIntro) {
+          body.classList.add(
+            "home-ready",
+            "logo-swap"
           );
 
-          if (character === " ") {
-            letter.classList.add("space");
-            letter.innerHTML = "&nbsp;";
-          } else {
-            letter.textContent = character;
+          if (intro) {
+            intro.remove();
           }
 
-          element.appendChild(letter);
-          letters.push(letter);
-        });
+          return;
+        }
 
-        return letters;
+
+        /*
+          Show the homepage if an intro element
+          is accidentally missing.
+        */
+
+        if (
+          !intro ||
+          !nameElement ||
+          !photographyElement
+        ) {
+          body.classList.add(
+            "home-ready",
+            "logo-swap"
+          );
+
+          return;
+        }
+
+
+        /*
+          Remember that the intro has played.
+        */
+
+        try {
+          sessionStorage.setItem(
+            "portfolioIntroSeen",
+            "yes"
+          );
+        } catch (error) {
+          console.log("Intro storage is unavailable.");
+        }
+
+
+        /*
+          Separate the words into individual letters.
+        */
+
+        function splitIntoLetters(element) {
+          const text = element.textContent.trim();
+
+          element.textContent = "";
+
+          const letters = [];
+
+          Array.from(text).forEach(function (character) {
+            const letter =
+              document.createElement("span");
+
+            letter.classList.add("intro-letter");
+
+            letter.setAttribute(
+              "aria-hidden",
+              "true"
+            );
+
+            if (character === " ") {
+              letter.classList.add("space");
+              letter.innerHTML = "&nbsp;";
+            } else {
+              letter.textContent = character;
+            }
+
+            element.appendChild(letter);
+            letters.push(letter);
+          });
+
+          return letters;
+        }
+
+
+        /*
+          Reveal the letters one at a time.
+        */
+
+        function revealLetters(
+          letters,
+          delay,
+          speed
+        ) {
+          letters.forEach(function (letter, index) {
+            window.setTimeout(function () {
+              letter.classList.add("is-visible");
+            }, delay + index * speed);
+          });
+        }
+
+
+        const nameLetters =
+          splitIntoLetters(nameElement);
+
+        const photographyLetters =
+          splitIntoLetters(photographyElement);
+
+
+        /*
+          Yasmyna Barakat appears first.
+        */
+
+        revealLetters(
+          nameLetters,
+          120,
+          38
+        );
+
+
+        /*
+          Photography appears underneath.
+        */
+
+        revealLetters(
+          photographyLetters,
+          790,
+          28
+        );
+
+
+        /*
+          Move the name upward and open the panels.
+        */
+
+        window.setTimeout(function () {
+          body.classList.add("name-to-logo");
+          body.classList.add("intro-leaving");
+        }, 1450);
+
+
+        /*
+          Reveal the homepage content.
+        */
+
+        window.setTimeout(function () {
+          body.classList.add("home-ready");
+        }, 2150);
+
+
+        /*
+          Swap the moving intro name for
+          the real homepage logo.
+        */
+
+        window.setTimeout(function () {
+          body.classList.add("logo-swap");
+        }, 2250);
+
+
+        /*
+          Remove the finished intro.
+        */
+
+        window.setTimeout(function () {
+          if (intro) {
+            intro.remove();
+          }
+        }, 2650);
       }
-
-
-      /*
-        Reveal letters one at a time.
-      */
-
-      function revealLetters(letters, delay, speed) {
-        letters.forEach(function (letter, index) {
-          window.setTimeout(function () {
-            letter.classList.add("is-visible");
-          }, delay + index * speed);
-        });
-      }
-
-
-      const nameLetters =
-        splitIntoLetters(nameElement);
-
-      const photographyLetters =
-        splitIntoLetters(photographyElement);
-
-
-      /*
-        1. Yasmyna Barakat appears first.
-      */
-
-      revealLetters(
-        nameLetters,
-        100,
-        35
-      );
-
-
-      /*
-        2. Photography appears quickly.
-      */
-
-      revealLetters(
-        photographyLetters,
-        700,
-        22
-      );
-
-
-      /*
-        3. Photography disappears,
-        the panels open, and the name
-        moves toward the homepage logo.
-      */
-
-      window.setTimeout(function () {
-        body.classList.add("name-to-logo");
-        body.classList.add("intro-leaving");
-      }, 1250);
-
-
-      /*
-        4. Show the homepage navigation
-        and the centred quote.
-      */
-
-      window.setTimeout(function () {
-        body.classList.add("home-ready");
-      }, 2150);
-
-
-      /*
-        5. Replace the animated name
-        with the real homepage logo.
-      */
-
-      window.setTimeout(function () {
-        body.classList.add("logo-swap");
-      }, 2350);
-
-
-      /*
-        6. Remove the finished intro.
-      */
-
-      window.setTimeout(function () {
-        intro.remove();
-      }, 2800);
-    });
+    );
   </script>
 
 </body>

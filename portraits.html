@@ -9,136 +9,231 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>Portraits — Yasmyna Barakat</title>
+  <title>Architecture | Yasmyna Barakat</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <header class="site-header">
-    <a class="site-name" href="index.html">
-      Yasmyna Barakat
-    </a>
+  <!-- =====================================
+       HEADER
+  ====================================== -->
 
-    <nav class="navigation">
-       <a href="index.html#home">
-         Home
-       </a>
+  <header class="site-header">
+
+    <a class="site-name" href="index.html?intro=1">
+  Yasmyna Barakat
+</a>
+
+    <nav
+      class="navigation"
+      aria-label="Main navigation"
+    >
+
+      <a href="index.html">
+        Home
+      </a>
 
       <details class="dropdown">
-        <summary>Collections ▾</summary>
+
+        <summary>
+          Collections ▾
+        </summary>
 
         <div class="dropdown-menu">
-          <a href="portraits.html">Portraits</a>
-          <a href="street.html">Street</a>
-          <a href="architecture.html">Architecture</a>
+
+          <a href="portraits.html">
+            Portraits
+          </a>
+
+          <a href="street.html">
+            Street
+          </a>
+
+          <a href="architecture.html">
+            Architecture
+          </a>
+
         </div>
+
       </details>
 
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="about.html">
+        About
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
     </nav>
+
   </header>
 
-  <main class="collection-page">
+
+  <!-- =====================================
+       LARGE ANIMATED IMAGE
+  ====================================== -->
+
+  <main>
 
     <section class="collection-hero">
+
       <img
         class="collection-hero-image"
-        src="./images/street/street-hero.jpg"
-        alt="Street photography collection"
+        src="/112_0044.JPG"
+        alt="Cat image"
       >
 
-      <div class="collection-overlay"></div>
+      <div
+        class="collection-hero-overlay"
+        aria-hidden="true"
+      ></div>
 
-      <div class="collection-title">
-        <h1>PORTRAITS</h1>
+      <div class="collection-hero-copy">
+
+        <p class="collection-hero-label">
+          Selected work
+        </p>
+
+        <h1 class="collection-hero-title">
+          Life
+        </h1>
+
+        <p class="collection-hero-subtitle">
+          Find stillness in movement, and capture chaos withing peace.
+        </p>
+
+      </div>
+
+      <a
+        class="collection-scroll"
+        href="#architecture-work"
+      >
+        Explore
+      </a>
+
+    </section>
+
+
+    <!-- =====================================
+         EXISTING COLLECTION LAYOUT
+    ====================================== -->
+
+    <section
+      class="collection-content"
+      id="architecture-work"
+    >
+
+      <div class="collection-introduction">
+
+        <h2>
+          Life
+        </h2>
 
         <p>
-          Everyday life, movement, and unexpected moments.
+          Capturing life on camera keeps memory, eternal tunels into a moment gone by.
         </p>
+
       </div>
-    </section>
 
-    <section class="collection-description">
-      <p>
-       A collection exploring personality, identity, and human
-      connection through portrait photography.
-      </p>
-    </section>
 
-    <section class="collection-grid">
+      <!-- =================================
+           IMAGE GRID
 
-      <figure class="gallery-item" tabindex="0">
-        <img
-          src="./images/street/street-1.jpg"
-          alt="Street photograph"
+           Copy and paste more figure blocks
+           inside this section for your other
+           photographs.
+      ================================== -->
+
+      <div class="collection-grid">
+
+        <figure
+          class="gallery-item"
+          tabindex="0"
         >
 
-        <figcaption class="image-caption">
-          City Movement
-        </figcaption>
-      </figure>
+          <img
+            src="/Echoed Openings.jpg"
+            alt="Echoed Openings"
+          >
 
-      <figure class="gallery-item" tabindex="0">
-        <img
-          src="./images/street/street-2.jpg"
-          alt="Street photograph"
+          <figcaption class="image-caption">
+            Echoed Openings
+          </figcaption>
+
+        </figure>
+
+
+        <!-- Paste your other gallery figures below this line -->
+<figure
+          class="gallery-item"
+          tabindex="0"
         >
 
-        <figcaption class="image-caption">
-          Passing By
-        </figcaption>
-      </figure>
+          <img
+            src="/DSC00446.JPG"
+            alt="Parisian Reflections"
+          >
 
-      <figure class="gallery-item" tabindex="0">
-        <img
-          src="./images/street/street-3.jpg"
-          alt="Street photograph"
+          <figcaption class="image-caption">
+            Parisian Reflections
+          </figcaption>
+
+        </figure>
+
+         <figure
+          class="gallery-item"
+          tabindex="0"
         >
 
-        <figcaption class="image-caption">
-          Between Buildings
-        </figcaption>
-      </figure>
+          <img
+            src="/DSC00835.JPG"
+            alt="Glowing hierogliphics"
+          >
 
-      <figure class="gallery-item" tabindex="0">
-        <img
-          src="./images/street/street-4.jpg"
-          alt="Street photograph"
+          <figcaption class="image-caption">
+            Glowing hierogliphics
+          </figcaption>
+
+        </figure>
+
+         <figure
+          class="gallery-item"
+          tabindex="0"
         >
 
-        <figcaption class="image-caption">
-          Street Light
-        </figcaption>
-      </figure>
+          <img
+            src="/DSC00651.JPG"
+            alt="Fins and more"
+          >
 
-      <figure class="gallery-item" tabindex="0">
-        <img
-          src="./images/street/street-5.jpg"
-          alt="Street photograph"
-        >
+          <figcaption class="image-caption">
+            Fins and more
+          </figcaption>
 
-        <figcaption class="image-caption">
-          The Crowd
-        </figcaption>
-      </figure>
+        </figure>
 
-      <figure class="gallery-item" tabindex="0">
-        <img
-          src="./images/street/street-6.jpg"
-          alt="Street photograph"
-        >
-
-        <figcaption class="image-caption">
-          Quiet Corner
-        </figcaption>
-      </figure>
+        
+      </div>
 
     </section>
 
   </main>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <p>
+      © Yasmyna Barakat Photography
+    </p>
+
+  </footer>
 
 </body>
 
