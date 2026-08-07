@@ -1262,3 +1262,15 @@ html.skip-cover
     min-height: 500px;
   }
 }
+
+
+/* REMOVE ANY WHITE BACKGROUND FROM PINNED HEADER */
+
+.home-header,
+.home-header.scrolled {
+  background: transparent !important;
+  background-color: transparent !important;
+
+  border: 0 !important;
+  box-shadow: none !important;
+}

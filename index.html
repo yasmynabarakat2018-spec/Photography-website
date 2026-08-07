@@ -107,6 +107,77 @@
     }
   );
 </script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* IMAGES */
+
+  const images = document.querySelectorAll(
+    ".gallery-item, .about-portrait, .contact-portrait"
+  );
+
+  images.forEach(function (item) {
+    item.classList.add("new-scroll-image");
+  });
+
+
+  /* TEXT */
+
+  const text = document.querySelectorAll(
+    ".about-name, " +
+    ".about-role, " +
+    ".about-writing, " +
+    ".contact-title, " +
+    ".contact-role, " +
+    ".contact-writing, " +
+    ".collection-introduction"
+  );
+
+  text.forEach(function (item) {
+    item.classList.add("new-scroll-text");
+  });
+
+
+  /* EVERYTHING TO WATCH */
+
+  const elements = document.querySelectorAll(
+    ".new-scroll-image, .new-scroll-text"
+  );
+
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+
+      entries.forEach(function (entry) {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add(
+            "show-scroll"
+          );
+
+          observer.unobserve(
+            entry.target
+          );
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px 0px -8% 0px"
+    }
+  );
+
+
+  elements.forEach(function (item) {
+    observer.observe(item);
+  });
+
+});
+</script>
 <body>
 
   <!-- =====================================
@@ -1310,6 +1381,61 @@
     );
   </script>
 
+
+  <script>
+  document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+      const scrollItems =
+        document.querySelectorAll(
+          ".gallery-item, .about-portrait, .contact-portrait"
+        );
+
+
+      const observer =
+        new IntersectionObserver(
+          function (entries) {
+
+            entries.forEach(
+              function (entry) {
+
+                if (entry.isIntersecting) {
+
+                  entry.target.classList.add(
+                    "scroll-visible"
+                  );
+
+                  observer.unobserve(
+                    entry.target
+                  );
+
+                }
+
+              }
+            );
+
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+          }
+        );
+
+
+      scrollItems.forEach(
+        function (item) {
+
+          observer.observe(item);
+
+        }
+      );
+
+    }
+  );
+</script>
+
+  
 </body>
 
 </html>

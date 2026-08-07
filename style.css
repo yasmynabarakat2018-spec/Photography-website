@@ -7,21 +7,23 @@
 }
 
 html {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
   scroll-behavior: smooth;
 }
 
-html,
 body {
   width: 100%;
-  min-height: 100%;
   margin: 0;
   padding: 0;
-}
 
-body {
   overflow-x: hidden;
+
   background: #ffffff;
   color: #171717;
+
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -36,73 +38,95 @@ a {
 
 
 /* ========================================
-   HEADER
+   MAIN SITE HEADER
+   Used on portrait / street /
+   architecture / about / contact pages
 ======================================== */
 
 .site-header {
-  position: relative;
-  z-index: 100;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  z-index: 1000;
 
   width: 100%;
+
+  margin: 0;
   padding: 24px 20px 18px;
 
-  background: #ffffff;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
   text-align: center;
 }
+
+
+/* NAME */
 
 .site-name {
   display: inline-block;
 
-  color: #171717;
+  margin: 0;
 
-  font-size: 22px;
+  color: #ffffff;
+
+  font-size: 28px;
   font-weight: 500;
-  letter-spacing: 3px;
+
+  letter-spacing: 4px;
   line-height: 1;
 
   text-decoration: none;
   text-transform: uppercase;
+
   white-space: nowrap;
 }
 
 
 /* ========================================
-   NAVIGATION
+   MAIN NAVIGATION
 ======================================== */
 
 .navigation {
   display: flex;
+
   justify-content: center;
   align-items: flex-start;
-  gap: 28px;
 
-  margin-top: 16px;
+  gap: 30px;
+
+  margin-top: 18px;
 }
 
 .navigation > a,
-.dropdown summary {
-  color: #171717;
+.dropdown-label {
+  display: block;
+
+  color: #ffffff;
 
   font-size: 11px;
   font-weight: 400;
+
   letter-spacing: 1.5px;
 
   text-decoration: none;
   text-transform: lowercase;
 
-  cursor: pointer;
+  white-space: nowrap;
 
   transition: opacity 0.2s ease;
 }
 
 .navigation > a:hover,
-.dropdown summary:hover {
+.dropdown-label:hover {
   opacity: 0.55;
 }
 
 
 /* ========================================
-   COLLECTIONS HOVER DROPDOWN
+   COLLECTIONS DROPDOWN
 ======================================== */
 
 .dropdown {
@@ -110,64 +134,42 @@ a {
 }
 
 .dropdown-label {
-  display: block;
-
-  color: #171717;
-
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 1.5px;
-
   cursor: default;
-
-  text-transform: lowercase;
-  white-space: nowrap;
-
-  transition: opacity 0.2s ease;
 }
-
-.dropdown-label:hover {
-  opacity: 0.55;
-}
-
-
-/* Hidden normally */
 
 .dropdown-menu {
   position: absolute;
+
   top: calc(100% + 10px);
   left: 50%;
-  z-index: 300;
+
+  z-index: 1100;
 
   display: none;
 
   min-width: 165px;
+
   padding: 8px;
 
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.82);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
 
   transform: translateX(-50%);
 }
-
-
-/* Visible only while hovering */
 
 .dropdown:hover .dropdown-menu {
   display: block;
 }
 
 
-/*
-  Invisible bridge between Collections and
-  the menu so it does not close while moving
-  the mouse downward.
-*/
+/* Invisible bridge so menu does not close */
 
 .dropdown-menu::before {
   content: "";
 
   position: absolute;
+
   right: 0;
   bottom: 100%;
   left: 0;
@@ -175,29 +177,29 @@ a {
   height: 12px;
 }
 
-
-/* Dropdown links */
-
 .dropdown-menu a {
   display: block;
 
   padding: 10px 12px;
 
-  color: #171717;
+  color: #ffffff;
 
   font-size: 10px;
   font-weight: 400;
+
   letter-spacing: 1px;
 
   text-align: center;
   text-decoration: none;
   text-transform: lowercase;
+
   white-space: nowrap;
 }
 
 .dropdown-menu a:hover {
-  background: #f2f2f2;
+  background: rgba(255, 255, 255, 0.12);
 }
+
 
 /* ========================================
    COLLECTION HERO
@@ -205,140 +207,256 @@ a {
 
 .collection-hero {
   position: relative;
-  isolation: isolate;
 
   width: 100%;
-  height: calc(100svh - 104px);
+
+  height: 100vh;
+  height: 100svh;
+
   min-height: 560px;
 
+  margin: 0;
+  padding: 0;
+
   overflow: hidden;
-  background: #d0d0d0;
+
+  background: #222222;
 }
+
+
+/* HERO IMAGE */
 
 .collection-hero-image {
   position: absolute;
+
   inset: 0;
-  z-index: 1;
 
   width: 100%;
   height: 100%;
 
+  margin: 0;
+
   object-fit: cover;
   object-position: center;
+
+  z-index: 1;
 }
+
+
+/* DARK IMAGE OVERLAY */
 
 .collection-hero-overlay {
   position: absolute;
+
   inset: 0;
+
   z-index: 2;
 
   background:
     linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.22),
-      rgba(0, 0, 0, 0.07) 45%,
-      rgba(0, 0, 0, 0.5)
+      rgba(0, 0, 0, 0.28),
+      rgba(0, 0, 0, 0.12) 45%,
+      rgba(0, 0, 0, 0.42)
     );
 }
 
+
+/* ========================================
+   COLLECTION HERO TEXT
+======================================== */
+
 .collection-hero-copy {
   position: absolute;
+
   top: 50%;
   left: 50%;
+
   z-index: 3;
 
   width: min(90%, 950px);
 
   color: #ffffff;
+
   text-align: center;
 
   transform: translate(-50%, -50%);
 }
 
-.collection-hero-label {
-  margin: 0 0 18px;
-
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 4px;
-
-  text-transform: uppercase;
-}
-
 .collection-hero-title {
   margin: 0;
 
-  font-size: clamp(42px, 7vw, 105px);
+  font-size: clamp(52px, 9vw, 145px);
   font-weight: 500;
-  letter-spacing: 6px;
-  line-height: 1;
+
+  letter-spacing: -0.04em;
+  line-height: 0.9;
 
   text-transform: uppercase;
 }
 
 .collection-hero-subtitle {
-  max-width: 620px;
+  margin: 22px 0 0;
 
-  margin: 22px auto 0;
+  font-family: Georgia, "Times New Roman", serif;
 
-  font-size: clamp(12px, 1.4vw, 17px);
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-style: italic;
   font-weight: 400;
-  letter-spacing: 1.4px;
-  line-height: 1.6;
+
+  letter-spacing: 0.02em;
+  line-height: 1.5;
 }
 
 
-/* ========================================
-   EXPLORE LINK
-======================================== */
+/* EXPLORE TEXT */
 
-.collection-scroll {
+.collection-explore {
   position: absolute;
-  bottom: 24px;
+
+  bottom: 35px;
   left: 50%;
-  z-index: 4;
+
+  z-index: 3;
 
   color: #ffffff;
 
   font-size: 9px;
   font-weight: 500;
+
   letter-spacing: 3px;
 
-  text-align: center;
   text-decoration: none;
   text-transform: uppercase;
 
   transform: translateX(-50%);
 }
 
-.collection-scroll::after {
-  content: "";
 
-  display: block;
+/* ========================================
+   COLLECTION CONTENT
+======================================== */
 
-  width: 1px;
-  height: 35px;
+.collection-content {
+  width: 100%;
 
-  margin: 11px auto 0;
+  margin: 0;
 
-  background: rgba(255, 255, 255, 0.8);
+  padding:
+    clamp(80px, 10vw, 150px)
+    clamp(25px, 5vw, 80px)
+    clamp(100px, 12vw, 180px);
+
+  background: #ffffff;
+  color: #171717;
+}
+
+
+/* COLLECTION INTRO TEXT */
+
+.collection-introduction {
+  width: min(760px, 100%);
+
+  margin:
+    0 auto
+    clamp(75px, 10vw, 140px);
+
+  text-align: center;
+}
+
+.collection-introduction h2 {
+  margin: 0 0 24px;
+
+  font-size: clamp(34px, 5vw, 70px);
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+
+  text-transform: uppercase;
+}
+
+.collection-introduction p {
+  margin: 0 auto;
+
+  max-width: 620px;
+
+  color: #4b4b4b;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-style: italic;
+
+  line-height: 1.7;
 }
 
 
 /* ========================================
-   FAST ARCHITECTURE HERO INTRO
+   COLLECTION GALLERY
 ======================================== */
 
-/*
-  This faded background is visible immediately,
-  preventing a black or empty screen.
-*/
+.collection-grid {
+  display: grid;
 
-.architecture-page .collection-hero::before {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap:
+    clamp(25px, 4vw, 65px)
+    clamp(18px, 3vw, 45px);
+
+  width: min(1450px, 100%);
+
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+
+  width: 100%;
+
+  margin: 0;
+
+  overflow: hidden;
+}
+
+.gallery-item img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: cover;
+}
+
+
+/* Optional gallery caption */
+
+.gallery-item figcaption {
+  margin-top: 12px;
+
+  color: #555555;
+
+  font-size: 9px;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   ARCHITECTURE HERO ANIMATION
+   Only on separate architecture.html
+======================================== */
+
+body.architecture-page .collection-hero::before {
   content: "";
 
   position: absolute;
+
   inset: 0;
+
   z-index: 0;
 
   background-image:
@@ -353,16 +471,11 @@ a {
   transform: scale(1.02);
 }
 
-
-/*
-  Image begins below the page, enlarges,
-  then settles into the existing hero layout.
-*/
-
-.architecture-page .collection-hero-image {
+body.architecture-page .collection-hero-image {
   opacity: 1;
 
   backface-visibility: hidden;
+
   transform-origin: center center;
 
   will-change: transform, opacity;
@@ -375,6 +488,7 @@ a {
 }
 
 @keyframes architecture-image-rise {
+
   0% {
     opacity: 0.72;
 
@@ -402,1003 +516,46 @@ a {
 
 
 /* ========================================
-   ARCHITECTURE OVERLAY
-======================================== */
-
-.architecture-page .collection-hero-overlay {
-  opacity: 0;
-
-  animation:
-    architecture-overlay-show
-    220ms
-    ease
-    560ms
-    forwards;
-}
-
-@keyframes architecture-overlay-show {
-  to {
-    opacity: 1;
-  }
-}
-
-
-/* ========================================
-   ARCHITECTURE WORDS
-======================================== */
-
-/*
-  The complete text group appears after
-  the image reaches its position.
-*/
-
-.architecture-page .collection-hero-copy {
-  opacity: 0;
-
-  transform:
-    translate3d(
-      -50%,
-      calc(-50% + 22px),
-      0
-    );
-
-  animation:
-    architecture-copy-show
-    380ms
-    cubic-bezier(0.22, 1, 0.36, 1)
-    680ms
-    forwards;
-}
-
-@keyframes architecture-copy-show {
-  to {
-    opacity: 1;
-
-    transform:
-      translate3d(-50%, -50%, 0);
-  }
-}
-
-
-/* Explore appears last */
-
-.architecture-page .collection-scroll {
-  opacity: 0;
-
-  transform:
-    translate3d(-50%, 14px, 0);
-
-  animation:
-    architecture-explore-show
-    320ms
-    ease
-    790ms
-    forwards;
-}
-
-@keyframes architecture-explore-show {
-  to {
-    opacity: 1;
-
-    transform:
-      translate3d(-50%, 0, 0);
-  }
-}
-
-
-/* ========================================
-   COLLECTION CONTENT
-======================================== */
-
-.collection-content {
-  width: 100%;
-  max-width: 1400px;
-
-  margin: 0 auto;
-
-  padding: 90px 28px 110px;
-
-  scroll-margin-top: 20px;
-}
-
-.collection-introduction {
-  max-width: 760px;
-
-  margin: 0 auto 80px;
-
-  text-align: center;
-}
-
-.collection-introduction h2 {
-  margin: 0 0 24px;
-
-  font-size: clamp(26px, 3vw, 42px);
-  font-weight: 500;
-  letter-spacing: 3px;
-  line-height: 1.2;
-
-  text-transform: uppercase;
-}
-
-.collection-introduction p {
-  margin: 0;
-
-  color: #444444;
-
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.5px;
-  line-height: 1.9;
-}
-
-
-/* ========================================
-   COLLECTION IMAGE GRID
-======================================== */
-
-.collection-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  align-items: start;
-
-  gap: 42px 20px;
-
-  width: 100%;
-}
-
-.gallery-item {
-  width: 100%;
-
-  margin: 0;
-
-  overflow: hidden;
-}
-
-.gallery-item img {
-  width: 100%;
-
-  aspect-ratio: 4 / 5;
-
-  object-fit: cover;
-  object-position: center;
-
-  background: #eeeeee;
-
-  transition:
-    transform 0.65s
-      cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.015);
-}
-
-.image-caption {
-  display: block;
-
-  margin-top: 12px;
-
-  color: #333333;
-
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 1.6px;
-  line-height: 1.5;
-
-  text-transform: uppercase;
-}
-
-
-/* ========================================
-   ABOUT AND CONTACT PAGES
-======================================== */
-
-.page-content {
-  width: min(900px, calc(100% - 40px));
-
-  margin: 0 auto;
-
-  padding: 90px 0 120px;
-}
-
-.page-content h1 {
-  margin: 0 0 35px;
-
-  font-size: clamp(32px, 5vw, 60px);
-  font-weight: 500;
-  letter-spacing: 4px;
-
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.page-content h2 {
-  margin: 45px 0 18px;
-
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-.page-content p {
-  color: #444444;
-
-  font-size: 14px;
-  letter-spacing: 0.4px;
-  line-height: 1.9;
-}
-
-
-/* ========================================
-   CONTACT FORM
-======================================== */
-
-.contact-form {
-  display: grid;
-  gap: 22px;
-
-  width: 100%;
-  max-width: 680px;
-
-  margin: 50px auto 0;
-}
-
-.contact-form label {
-  display: block;
-
-  margin-bottom: 8px;
-
-  font-size: 10px;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-
-  padding: 13px 0;
-
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #aaaaaa;
-  border-radius: 0;
-
-  color: #171717;
-
-  font: inherit;
-  font-size: 14px;
-
-  outline: none;
-}
-
-.contact-form textarea {
-  min-height: 130px;
-
-  resize: vertical;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-bottom-color: #171717;
-}
-
-.contact-form button {
-  justify-self: start;
-
-  padding: 13px 26px;
-
-  background: #171717;
-  border: 1px solid #171717;
-
-  color: #ffffff;
-
-  font-size: 10px;
-  letter-spacing: 2px;
-
-  cursor: pointer;
-  text-transform: uppercase;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.contact-form button:hover {
-  background: #ffffff;
-  color: #171717;
-}
-
-
-/* ========================================
-   FOOTER
-======================================== */
-
-.site-footer {
-  padding: 35px 20px;
-
-  border-top: 1px solid #e5e5e5;
-
-  color: #555555;
-
-  text-align: center;
-}
-
-.site-footer p {
-  margin: 0;
-
-  font-size: 9px;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-
-/* ========================================
-   TABLET
-======================================== */
-
-@media (max-width: 900px) {
-  .navigation {
-    gap: 20px;
-  }
-
-  .collection-hero {
-    height: calc(100svh - 102px);
-    min-height: 520px;
-  }
-
-  .collection-content {
-    padding: 75px 20px 90px;
-  }
-
-  .collection-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    gap: 36px 16px;
-  }
-}
-
-
-/* ========================================
-   MOBILE
-======================================== */
-
-@media (max-width: 650px) {
-  .site-header {
-    padding: 20px 14px 16px;
-  }
-
-  .site-name {
-    font-size: 18px;
-    letter-spacing: 2px;
-  }
-
-  .navigation {
-    flex-wrap: wrap;
-    gap: 11px 17px;
-
-    margin-top: 14px;
-  }
-
-  .navigation > a,
-  .dropdown summary {
-    font-size: 9px;
-  }
-
-  .collection-hero {
-    height: calc(100svh - 98px);
-    min-height: 500px;
-  }
-
-  .collection-hero-title {
-    font-size: clamp(34px, 12vw, 58px);
-    letter-spacing: 3px;
-  }
-
-  .collection-hero-subtitle {
-    width: 90%;
-
-    font-size: 12px;
-  }
-
-  .collection-content {
-    padding: 60px 14px 80px;
-  }
-
-  .collection-introduction {
-    margin-bottom: 55px;
-  }
-
-  .collection-introduction h2 {
-    font-size: 26px;
-    letter-spacing: 2px;
-  }
-
-  .collection-grid {
-    grid-template-columns: 1fr;
-
-    gap: 42px;
-  }
-
-  .image-caption {
-    margin-top: 10px;
-  }
-
-  .page-content {
-    width: calc(100% - 28px);
-
-    padding: 65px 0 90px;
-  }
-
-  @keyframes architecture-image-rise {
-    0% {
-      opacity: 0.74;
-
-      transform:
-        translate3d(0, 38vh, 0)
-        scale3d(0.82, 0.82, 1);
-    }
-
-    57% {
-      opacity: 1;
-
-      transform:
-        translate3d(0, 0, 0)
-        scale3d(1.06, 1.06, 1);
-    }
-
-    100% {
-      opacity: 1;
-
-      transform:
-        translate3d(0, 0, 0)
-        scale3d(1, 1, 1);
-    }
-  }
-}
-
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto;
-
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .architecture-page .collection-hero-image {
-    opacity: 1;
-    transform: none;
-  }
-
-  .architecture-page .collection-hero-overlay {
-    opacity: 1;
-  }
-
-  .architecture-page .collection-hero-copy {
-    opacity: 1;
-
-    transform:
-      translate3d(-50%, -50%, 0);
-  }
-
-  .architecture-page .collection-scroll {
-    opacity: 1;
-
-    transform:
-      translate3d(-50%, 0, 0);
-  }
-}
-
-/* ========================================
-   CONTACT PAGE
-======================================== */
-
-.contact-page {
-  background: #ffffff;
-  color: #171717;
-}
-
-
-/* Main four-part layout */
-
-.contact-layout {
-  display: grid;
-
-  grid-template-columns:
-    minmax(310px, 1.05fr)
-    52px
-    minmax(300px, 0.82fr)
-    minmax(300px, 0.82fr);
-
-  align-items: center;
-
-  gap: clamp(24px, 4vw, 70px);
-
-  width: min(1500px, calc(100% - 70px));
-  min-height: calc(100svh - 106px);
-
-  margin: 0 auto;
-
-  padding:
-    clamp(55px, 8vw, 120px)
-    0
-    clamp(75px, 9vw, 130px);
-}
-
-
-/* ========================================
-   LARGE CONTACT TITLE
-======================================== */
-
-.contact-title {
-  position: relative;
-  z-index: 3;
-
-  align-self: center;
-}
-
-.contact-title h1 {
-  margin: 0;
-
-  font-size: clamp(62px, 8.3vw, 145px);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 0.84;
-
-  text-transform: uppercase;
-}
-
-.contact-title h1 span {
-  display: block;
-}
-
-.contact-title h1 span:last-child {
-  margin-left: clamp(22px, 4vw, 72px);
-}
-
-
-/* ========================================
-   VERTICAL CONTACT LABEL
-======================================== */
-
-.contact-role {
-  align-self: end;
-
-  margin-bottom: 22px;
-
-  color: #171717;
-
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 4px;
-
-  text-transform: uppercase;
-  white-space: nowrap;
-
-  writing-mode: vertical-rl;
-
-  transform: rotate(180deg);
-}
-
-
-/* ========================================
-   CONTACT PHOTOGRAPH
-======================================== */
-
-.contact-portrait {
-  position: relative;
-
-  width: 100%;
-  height: min(70svh, 780px);
-
-  margin: 0;
-
-  overflow: hidden;
-
-  background: #eeeeee;
-}
-
-.contact-portrait img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: center;
-
-  transform: scale(1.01);
-}
-
-
-/* ========================================
-   CONTACT WRITING
-======================================== */
-
-.contact-writing {
-  align-self: end;
-
-  width: 100%;
-  max-width: 440px;
-
-  padding-bottom: 20px;
-}
-
-.contact-introduction {
-  margin-bottom: clamp(38px, 6vh, 70px);
-}
-
-.contact-heading {
-  margin: 0 0 20px;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(21px, 2vw, 30px);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.contact-description {
-  margin: 0;
-
-  color: #444444;
-
-  font-size: 12px;
-  letter-spacing: 0.35px;
-  line-height: 1.8;
-}
-
-
-/* ========================================
-   CONTACT FORM
-======================================== */
-
-.contact-page-form {
-  display: grid;
-  gap: 25px;
-
-  width: 100%;
-}
-
-.contact-field {
-  display: grid;
-  gap: 8px;
-}
-
-.contact-field label {
-  color: #171717;
-
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-.contact-field input,
-.contact-field textarea {
-  width: 100%;
-
-  padding: 8px 0 11px;
-
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #9c9c9c;
-  border-radius: 0;
-
-  color: #171717;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
-
-  outline: none;
-
-  transition: border-color 0.2s ease;
-}
-
-.contact-field textarea {
-  min-height: 95px;
-
-  resize: vertical;
-}
-
-.contact-field input:focus,
-.contact-field textarea:focus {
-  border-bottom-color: #171717;
-}
-
-.contact-submit {
-  justify-self: start;
-
-  margin-top: 5px;
-  padding: 13px 25px;
-
-  background: transparent;
-  border: 1px solid #171717;
-
-  color: #171717;
-
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 2px;
-
-  cursor: pointer;
-  text-transform: uppercase;
-
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
-}
-
-.contact-submit:hover {
-  background: #171717;
-  color: #ffffff;
-}
-
-
-/* ========================================
-   CONTACT DETAILS
-======================================== */
-
-/* ========================================
-   CONTACT DETAILS
-======================================== */
-
-.contact-details {
-  display: grid;
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 28px 35px;
-
-  margin-top: 55px;
-  padding-top: 30px;
-
-  border-top: 1px solid #b7b7b7;
-}
-
-.contact-detail-item {
-  min-width: 0;
-}
-
-.contact-detail-item p {
-  margin: 0 0 9px;
-
-  color: #666666;
-
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 2px;
-
-  text-transform: uppercase;
-}
-
-.contact-detail-item a {
-  display: inline-block;
-
-  max-width: 100%;
-
-  color: #171717;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 14px;
-  line-height: 1.5;
-
-  overflow-wrap: anywhere;
-  text-decoration: none;
-
-  transition: opacity 0.2s ease;
-}
-
-.contact-detail-item a:hover {
-  opacity: 0.55;
-}
-
-@media (max-width: 650px) {
-  .contact-details {
-    grid-template-columns: 1fr;
-
-    gap: 24px;
-
-    margin-top: 48px;
-  }
-}
-
-/* ========================================
-   LARGE TABLET
-======================================== */
-
-@media (max-width: 1150px) {
-  .contact-layout {
-    grid-template-columns:
-      minmax(260px, 0.9fr)
-      42px
-      minmax(280px, 0.8fr)
-      minmax(260px, 0.75fr);
-
-    gap: 28px;
-
-    width: calc(100% - 44px);
-  }
-
-  .contact-title h1 {
-    font-size: clamp(54px, 8vw, 96px);
-  }
-
-  .contact-portrait {
-    height: min(65svh, 680px);
-  }
-
-  .contact-heading {
-    font-size: clamp(19px, 2vw, 26px);
-  }
-}
-
-
-/* ========================================
-   TABLET
-======================================== */
-
-@media (max-width: 900px) {
-  .contact-layout {
-    grid-template-columns:
-      46px
-      minmax(260px, 0.95fr)
-      minmax(260px, 0.8fr);
-
-    align-items: start;
-
-    gap: 24px;
-
-    width: calc(100% - 36px);
-    min-height: auto;
-
-    padding: 65px 0 90px;
-  }
-
-  .contact-title {
-    grid-column: 1 / -1;
-
-    margin-bottom: 20px;
-  }
-
-  .contact-title h1 {
-    font-size: clamp(64px, 13vw, 110px);
-    line-height: 0.86;
-  }
-
-  .contact-role {
-    grid-column: 1;
-    grid-row: 2;
-
-    align-self: end;
-  }
-
-  .contact-portrait {
-    grid-column: 2;
-    grid-row: 2;
-
-    height: 650px;
-  }
-
-  .contact-writing {
-    grid-column: 3;
-    grid-row: 2;
-
-    align-self: end;
-  }
-
-  .contact-introduction {
-    margin-bottom: 42px;
-  }
-}
-
-
-/* ========================================
-   MOBILE
-======================================== */
-
-@media (max-width: 650px) {
-  .contact-layout {
-    display: grid;
-
-    grid-template-columns: 28px 1fr;
-
-    gap: 16px;
-
-    width: calc(100% - 28px);
-
-    padding: 55px 0 80px;
-  }
-
-  .contact-title {
-    grid-column: 1 / -1;
-
-    margin-bottom: 18px;
-  }
-
-  .contact-title h1 {
-    font-size: clamp(48px, 16vw, 78px);
-    letter-spacing: -0.04em;
-    line-height: 0.88;
-  }
-
-  .contact-title h1 span:last-child {
-    margin-left: 20px;
-  }
-
-  .contact-role {
-    grid-column: 1;
-    grid-row: 2;
-
-    margin-bottom: 12px;
-
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
-
-  .contact-portrait {
-    grid-column: 2;
-    grid-row: 2;
-
-    height: 68svh;
-    min-height: 460px;
-  }
-
-  .contact-writing {
-    grid-column: 1 / -1;
-    grid-row: 3;
-
-    max-width: none;
-
-    padding: 38px 5px 0;
-  }
-
-  .contact-introduction {
-    max-width: 520px;
-
-    margin-bottom: 42px;
-  }
-
-  .contact-heading {
-    font-size: 22px;
-  }
-
-  .contact-description {
-    font-size: 12px;
-  }
-
-  .contact-page-form {
-    max-width: 540px;
-  }
-}
-
-/* ========================================
    ABOUT PAGE
 ======================================== */
 
 .about-page {
+  position: relative;
+
+  width: 100%;
+
   background: #ffffff;
   color: #171717;
 }
 
 
-/* Main four-part layout */
+/*
+  Separate about.html header should
+  be black because background is white.
+*/
+
+body.about-page .site-name,
+body.about-page .navigation > a,
+body.about-page .dropdown-label {
+  color: #171717;
+}
+
+body.about-page .dropdown-menu {
+  background: rgba(255, 255, 255, 0.98);
+
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+body.about-page .dropdown-menu a {
+  color: #171717;
+}
+
+body.about-page .dropdown-menu a:hover {
+  background: #f2f2f2;
+}
+
+
+/* ABOUT LAYOUT */
 
 .about-layout {
   display: grid;
@@ -1414,51 +571,45 @@ a {
   gap: clamp(24px, 4vw, 70px);
 
   width: min(1500px, calc(100% - 70px));
-  min-height: calc(100svh - 106px);
+
+  min-height: 100svh;
 
   margin: 0 auto;
 
   padding:
-    clamp(55px, 8vw, 120px)
+    clamp(100px, 10vw, 150px)
     0
     clamp(75px, 9vw, 130px);
 }
 
 
-/* ========================================
-   LARGE NAME
-======================================== */
+/* LARGE ABOUT NAME */
 
-.about-name {
-  position: relative;
-  z-index: 3;
-
-  align-self: center;
-}
-
-.about-name h1 {
+.about-name h1,
+.about-name h2 {
   margin: 0;
 
   font-size: clamp(62px, 8.3vw, 145px);
   font-weight: 500;
+
   letter-spacing: -0.045em;
   line-height: 0.84;
 
   text-transform: uppercase;
 }
 
-.about-name h1 span {
+.about-name h1 span,
+.about-name h2 span {
   display: block;
 }
 
-.about-name h1 span:last-child {
+.about-name h1 span:last-child,
+.about-name h2 span:last-child {
   margin-left: clamp(22px, 4vw, 72px);
 }
 
 
-/* ========================================
-   VERTICAL PHOTOGRAPHER TITLE
-======================================== */
+/* VERTICAL PHOTOGRAPHER */
 
 .about-role {
   align-self: end;
@@ -1469,6 +620,7 @@ a {
 
   font-size: 10px;
   font-weight: 500;
+
   letter-spacing: 4px;
 
   text-transform: uppercase;
@@ -1480,9 +632,7 @@ a {
 }
 
 
-/* ========================================
-   PORTRAIT
-======================================== */
+/* ABOUT PORTRAIT */
 
 .about-portrait {
   position: relative;
@@ -1503,14 +653,10 @@ a {
 
   object-fit: cover;
   object-position: center;
-
-  transform: scale(1.01);
 }
 
 
-/* ========================================
-   WRITING
-======================================== */
+/* ABOUT WRITING */
 
 .about-writing {
   align-self: end;
@@ -1521,17 +667,22 @@ a {
 }
 
 .about-quote {
-  margin: 0 0 clamp(55px, 8vh, 100px);
+  margin:
+    0 0
+    clamp(55px, 8vh, 100px);
 
   font-family: Georgia, "Times New Roman", serif;
+
   font-size: clamp(21px, 2vw, 31px);
   font-style: italic;
   font-weight: 400;
+
   line-height: 1.45;
 }
 
 .about-biography {
   display: grid;
+
   gap: 20px;
 }
 
@@ -1542,39 +693,460 @@ a {
 
   font-size: 12px;
   font-weight: 400;
+
   letter-spacing: 0.35px;
   line-height: 1.8;
 }
 
 
 /* ========================================
-   LARGE TABLET
+   CONTACT PAGE
 ======================================== */
 
-@media (max-width: 1150px) {
-  .about-layout {
-    grid-template-columns:
-      minmax(260px, 0.9fr)
-      42px
-      minmax(280px, 0.8fr)
-      minmax(250px, 0.7fr);
+.contact-page {
+  position: relative;
 
-    gap: 28px;
+  width: 100%;
 
-    width: calc(100% - 44px);
-  }
+  background: #ffffff;
+  color: #171717;
+}
 
-  .about-name h1 {
-    font-size: clamp(54px, 8vw, 96px);
-  }
 
-  .about-portrait {
-    height: min(65svh, 680px);
-  }
+/*
+  Separate contact.html header
+*/
 
-  .about-quote {
-    font-size: clamp(19px, 2vw, 26px);
-  }
+body.contact-page .site-name,
+body.contact-page .navigation > a,
+body.contact-page .dropdown-label {
+  color: #171717;
+}
+
+body.contact-page .dropdown-menu {
+  background: rgba(255, 255, 255, 0.98);
+
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+body.contact-page .dropdown-menu a {
+  color: #171717;
+}
+
+body.contact-page .dropdown-menu a:hover {
+  background: #f2f2f2;
+}
+
+
+/* CONTACT LAYOUT */
+
+.contact-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(310px, 1.05fr)
+    52px
+    minmax(300px, 0.82fr)
+    minmax(300px, 0.82fr);
+
+  align-items: center;
+
+  gap: clamp(24px, 4vw, 70px);
+
+  width: min(1500px, calc(100% - 70px));
+
+  min-height: 100svh;
+
+  margin: 0 auto;
+
+  padding:
+    clamp(100px, 10vw, 150px)
+    0
+    clamp(75px, 9vw, 130px);
+}
+
+
+/* CONTACT LARGE TITLE */
+
+.contact-title h1,
+.contact-title h2 {
+  margin: 0;
+
+  font-size: clamp(62px, 8.3vw, 145px);
+  font-weight: 500;
+
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+
+  text-transform: uppercase;
+}
+
+.contact-title h1 span,
+.contact-title h2 span {
+  display: block;
+}
+
+.contact-title h1 span:last-child,
+.contact-title h2 span:last-child {
+  margin-left: clamp(22px, 4vw, 72px);
+}
+
+
+/* VERTICAL CONTACT */
+
+.contact-role {
+  align-self: end;
+
+  margin-bottom: 22px;
+
+  color: #171717;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  writing-mode: vertical-rl;
+
+  transform: rotate(180deg);
+}
+
+
+/* CONTACT PORTRAIT */
+
+.contact-portrait {
+  position: relative;
+
+  width: 100%;
+  height: min(70svh, 780px);
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: #eeeeee;
+}
+
+.contact-portrait img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* CONTACT TEXT */
+
+.contact-writing {
+  align-self: end;
+
+  width: 100%;
+  max-width: 440px;
+
+  padding-bottom: 20px;
+}
+
+.contact-heading {
+  margin: 0 0 20px;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(21px, 2vw, 30px);
+  font-style: italic;
+  font-weight: 400;
+
+  line-height: 1.4;
+}
+
+.contact-description {
+  margin: 0;
+
+  color: #444444;
+
+  font-size: 12px;
+
+  letter-spacing: 0.35px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   CONTACT DETAILS
+======================================== */
+
+.contact-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 28px 35px;
+
+  margin-top: 55px;
+
+  padding-top: 30px;
+
+  border-top: 1px solid #b7b7b7;
+}
+
+.contact-detail-item {
+  min-width: 0;
+}
+
+.contact-detail-item p {
+  margin: 0 0 9px;
+
+  color: #666666;
+
+  font-size: 8px;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.contact-detail-item a {
+  display: inline-block;
+
+  max-width: 100%;
+
+  color: #171717;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.contact-detail-item a:hover {
+  opacity: 0.55;
+}
+
+
+/* ========================================
+   ONE LONG PAGE SECTIONS
+======================================== */
+
+.one-page-section {
+  position: relative;
+
+  width: 100%;
+
+  background: #ffffff;
+  color: #171717;
+}
+
+#home,
+#about,
+#portraits,
+#street,
+#architecture,
+#contact {
+  scroll-margin-top: 0;
+}
+
+
+/* ========================================
+   NEW SCROLL TRANSITION
+   IMAGES
+======================================== */
+
+/*
+  These classes are added by the JavaScript
+  in index.html.
+*/
+
+.gallery-item.new-scroll-image,
+.about-portrait.new-scroll-image,
+.contact-portrait.new-scroll-image {
+  opacity: 0;
+
+  transform:
+    translate3d(
+      var(--move-x, 0px),
+      var(--move-y, 100px),
+      0
+    )
+    scale(0.96);
+
+  transition:
+    opacity 0.9s ease,
+    transform 1.15s
+      cubic-bezier(0.16, 1, 0.3, 1);
+
+  will-change: transform, opacity;
+}
+
+
+/* IMAGE FINAL POSITION */
+
+.gallery-item.new-scroll-image.show-scroll,
+.about-portrait.new-scroll-image.show-scroll,
+.contact-portrait.new-scroll-image.show-scroll {
+  opacity: 1;
+
+  transform:
+    translate3d(0, 0, 0)
+    scale(1);
+}
+
+
+/* LEFT GALLERY IMAGE */
+
+.gallery-item:nth-child(3n + 1) {
+  --move-x: -45px;
+  --move-y: 95px;
+}
+
+
+/* MIDDLE GALLERY IMAGE */
+
+.gallery-item:nth-child(3n + 2) {
+  --move-x: 0px;
+  --move-y: 135px;
+}
+
+
+/* RIGHT GALLERY IMAGE */
+
+.gallery-item:nth-child(3n + 3) {
+  --move-x: 45px;
+  --move-y: 95px;
+}
+
+
+/* Slight timing difference */
+
+.gallery-item.new-scroll-image:nth-child(3n + 2) {
+  transition-delay: 0.08s;
+}
+
+.gallery-item.new-scroll-image:nth-child(3n + 3) {
+  transition-delay: 0.14s;
+}
+
+
+/* ABOUT IMAGE */
+
+.about-portrait {
+  --move-x: 0px;
+  --move-y: 120px;
+}
+
+
+/* CONTACT IMAGE */
+
+.contact-portrait {
+  --move-x: 0px;
+  --move-y: 120px;
+}
+
+
+/* ========================================
+   NEW SCROLL TRANSITION
+   TEXT
+======================================== */
+
+.about-name.new-scroll-text,
+.about-role.new-scroll-text,
+.about-writing.new-scroll-text,
+.contact-title.new-scroll-text,
+.contact-role.new-scroll-text,
+.contact-writing.new-scroll-text,
+.collection-introduction.new-scroll-text {
+  opacity: 0;
+
+  transform:
+    translate3d(
+      var(--text-x, 0px),
+      var(--text-y, 50px),
+      0
+    );
+
+  transition:
+    opacity 0.8s ease,
+    transform 1s
+      cubic-bezier(0.16, 1, 0.3, 1);
+
+  will-change: transform, opacity;
+}
+
+
+/* TEXT FINAL POSITION */
+
+.about-name.new-scroll-text.show-scroll,
+.about-role.new-scroll-text.show-scroll,
+.about-writing.new-scroll-text.show-scroll,
+.contact-title.new-scroll-text.show-scroll,
+.contact-role.new-scroll-text.show-scroll,
+.contact-writing.new-scroll-text.show-scroll,
+.collection-introduction.new-scroll-text.show-scroll {
+  opacity: 1;
+
+  transform:
+    translate3d(0, 0, 0);
+}
+
+
+/* ========================================
+   ABOUT TEXT MOVEMENT
+======================================== */
+
+.about-name {
+  --text-x: -55px;
+  --text-y: 20px;
+}
+
+.about-role {
+  --text-x: 0px;
+  --text-y: 50px;
+}
+
+.about-writing {
+  --text-x: 50px;
+  --text-y: 35px;
+}
+
+
+/* ========================================
+   CONTACT TEXT MOVEMENT
+======================================== */
+
+.contact-title {
+  --text-x: -55px;
+  --text-y: 20px;
+}
+
+.contact-role {
+  --text-x: 0px;
+  --text-y: 50px;
+}
+
+.contact-writing {
+  --text-x: 50px;
+  --text-y: 35px;
+}
+
+
+/* ========================================
+   COLLECTION INTRO MOVEMENT
+======================================== */
+
+.collection-introduction {
+  --text-x: 0px;
+  --text-y: 65px;
 }
 
 
@@ -1582,57 +1154,119 @@ a {
    TABLET
 ======================================== */
 
+@media (max-width: 1150px) {
+
+  .about-layout,
+  .contact-layout {
+    grid-template-columns:
+      minmax(260px, 1fr)
+      35px
+      minmax(260px, 0.9fr)
+      minmax(240px, 0.8fr);
+
+    gap: 30px;
+
+    width: calc(100% - 50px);
+  }
+
+  .about-name h1,
+  .about-name h2,
+  .contact-title h1,
+  .contact-title h2 {
+    font-size: clamp(55px, 8vw, 100px);
+  }
+}
+
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
 @media (max-width: 900px) {
+
+  .collection-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* ABOUT */
+
   .about-layout {
     grid-template-columns:
-      46px
-      minmax(260px, 0.95fr)
-      minmax(260px, 0.8fr);
+      1fr
+      35px
+      1fr;
 
     align-items: start;
 
-    gap: 24px;
+    width: calc(100% - 40px);
 
-    width: calc(100% - 36px);
-    min-height: auto;
-
-    padding: 65px 0 90px;
+    padding-top: 130px;
   }
 
   .about-name {
     grid-column: 1 / -1;
-
-    margin-bottom: 20px;
-  }
-
-  .about-name h1 {
-    font-size: clamp(64px, 13vw, 110px);
-    line-height: 0.86;
   }
 
   .about-role {
     grid-column: 1;
-    grid-row: 2;
-
-    align-self: end;
   }
 
   .about-portrait {
-    grid-column: 2;
-    grid-row: 2;
+    grid-column: 2 / 4;
 
-    height: 650px;
+    height: 65svh;
   }
 
   .about-writing {
-    grid-column: 3;
-    grid-row: 2;
+    grid-column: 1 / -1;
 
-    align-self: end;
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    padding-bottom: 0;
   }
 
-  .about-quote {
-    margin-bottom: 55px;
+
+  /* CONTACT */
+
+  .contact-layout {
+    grid-template-columns:
+      1fr
+      35px
+      1fr;
+
+    align-items: start;
+
+    width: calc(100% - 40px);
+
+    padding-top: 130px;
+  }
+
+  .contact-title {
+    grid-column: 1 / -1;
+  }
+
+  .contact-role {
+    grid-column: 1;
+  }
+
+  .contact-portrait {
+    grid-column: 2 / 4;
+
+    height: 65svh;
+  }
+
+  .contact-writing {
+    grid-column: 1 / -1;
+
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    padding-bottom: 0;
   }
 }
 
@@ -1642,74 +1276,253 @@ a {
 ======================================== */
 
 @media (max-width: 650px) {
+
+  /* HEADER */
+
+  .site-header {
+    padding:
+      20px 14px 16px;
+  }
+
+  .site-name {
+    font-size: 21px;
+
+    letter-spacing: 2.5px;
+  }
+
+  .navigation {
+    flex-wrap: wrap;
+
+    gap: 11px 18px;
+
+    margin-top: 15px;
+  }
+
+  .navigation > a,
+  .dropdown-label {
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+  }
+
+  .dropdown-menu {
+    min-width: 150px;
+  }
+
+
+  /* HERO */
+
+  .collection-hero {
+    height: 100vh;
+    height: 100svh;
+
+    min-height: 500px;
+  }
+
+  .collection-hero-title {
+    font-size: clamp(48px, 16vw, 82px);
+  }
+
+  .collection-hero-subtitle {
+    margin-top: 16px;
+
+    font-size: 15px;
+  }
+
+
+  /* COLLECTION */
+
+  .collection-content {
+    padding:
+      75px 20px
+      100px;
+  }
+
+  .collection-introduction {
+    margin-bottom: 65px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+
+  /* ABOUT */
+
   .about-layout {
-    display: grid;
+    display: block;
 
-    grid-template-columns: 28px 1fr;
+    width: calc(100% - 32px);
 
-    gap: 16px;
+    min-height: auto;
 
-    width: calc(100% - 28px);
-
-    padding: 55px 0 80px;
+    padding:
+      125px 0
+      90px;
   }
 
   .about-name {
-    grid-column: 1 / -1;
-
-    margin-bottom: 18px;
+    margin-bottom: 45px;
   }
 
-  .about-name h1 {
-    font-size: clamp(48px, 16vw, 78px);
-    letter-spacing: -0.04em;
-    line-height: 0.88;
+  .about-name h1,
+  .about-name h2 {
+    font-size: clamp(54px, 18vw, 82px);
   }
 
-  .about-name h1 span:last-child {
-    margin-left: 20px;
+  .about-name h1 span:last-child,
+  .about-name h2 span:last-child {
+    margin-left: 18px;
   }
 
   .about-role {
-    grid-column: 1;
-    grid-row: 2;
+    margin:
+      0 0
+      20px;
 
-    margin-bottom: 12px;
+    writing-mode: horizontal-tb;
 
-    font-size: 8px;
-    letter-spacing: 3px;
+    transform: none;
   }
 
   .about-portrait {
-    grid-column: 2;
-    grid-row: 2;
+    height: 65svh;
 
-    height: 72svh;
-    min-height: 480px;
+    margin-bottom: 48px;
   }
 
   .about-writing {
-    grid-column: 1 / -1;
-    grid-row: 3;
-
     max-width: none;
 
-    padding: 35px 5px 0;
+    padding: 0;
   }
 
   .about-quote {
-    max-width: 500px;
-
-    margin: 0 0 42px;
-
-    font-size: 22px;
+    margin-bottom: 45px;
   }
 
-  .about-biography {
-    max-width: 540px;
+
+  /* CONTACT */
+
+  .contact-layout {
+    display: block;
+
+    width: calc(100% - 32px);
+
+    min-height: auto;
+
+    padding:
+      125px 0
+      90px;
   }
 
-  .about-biography p {
-    font-size: 12px;
+  .contact-title {
+    margin-bottom: 45px;
+  }
+
+  .contact-title h1,
+  .contact-title h2 {
+    font-size: clamp(54px, 18vw, 82px);
+  }
+
+  .contact-title h1 span:last-child,
+  .contact-title h2 span:last-child {
+    margin-left: 18px;
+  }
+
+  .contact-role {
+    margin:
+      0 0
+      20px;
+
+    writing-mode: horizontal-tb;
+
+    transform: none;
+  }
+
+  .contact-portrait {
+    height: 65svh;
+
+    margin-bottom: 48px;
+  }
+
+  .contact-writing {
+    max-width: none;
+
+    padding: 0;
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+
+    margin-top: 48px;
+  }
+
+
+  /* SCROLL MOVEMENT */
+
+  .gallery-item {
+    --move-x: 0px !important;
+    --move-y: 70px !important;
+  }
+
+  .about-portrait,
+  .contact-portrait {
+    --move-x: 0px !important;
+    --move-y: 75px !important;
+  }
+
+  .about-name,
+  .about-role,
+  .about-writing,
+  .contact-title,
+  .contact-role,
+  .contact-writing,
+  .collection-introduction {
+    --text-x: 0px !important;
+    --text-y: 40px !important;
+  }
+
+  .gallery-item.new-scroll-image {
+    transition-delay: 0s !important;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    transition-duration: 0.01ms !important;
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+  }
+
+  .gallery-item.new-scroll-image,
+  .about-portrait.new-scroll-image,
+  .contact-portrait.new-scroll-image,
+  .about-name.new-scroll-text,
+  .about-role.new-scroll-text,
+  .about-writing.new-scroll-text,
+  .contact-title.new-scroll-text,
+  .contact-role.new-scroll-text,
+  .contact-writing.new-scroll-text,
+  .collection-introduction.new-scroll-text {
+    opacity: 1 !important;
+
+    transform: none !important;
   }
 }
