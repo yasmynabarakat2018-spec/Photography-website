@@ -14,9 +14,13 @@
   <link
     rel="preload"
     as="image"
-    href="./images/homepage.jpg"
+    href="/images/Pyramid.JPG"
   >
 
+  <!-- Original page layouts -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Homepage + opening animation -->
   <link rel="stylesheet" href="./home.css">
 
   <script>
@@ -32,25 +36,91 @@
       } else if (
         sessionStorage.getItem("portfolioEntered") === "yes"
       ) {
-        document.documentElement.classList.add("skip-cover");
+        document.documentElement.classList.add(
+          "skip-cover"
+        );
       }
     } catch (error) {
-      console.log("Session storage is unavailable.");
+      console.log(
+        "Session storage unavailable."
+      );
     }
   </script>
 </head>
 
+<script>
+  document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+      const header =
+        document.querySelector(".home-header");
+
+      const home =
+        document.querySelector("#home");
+
+
+      if (!header || !home) {
+        return;
+      }
+
+
+      function updateHeader() {
+
+        const homeBottom =
+          home.getBoundingClientRect().bottom;
+
+
+        /*
+          Once the bottom of Home passes
+          underneath the navigation,
+          change the navigation to the
+          light-page version.
+        */
+
+        if (homeBottom <= 110) {
+
+          header.classList.add(
+            "scrolled"
+          );
+
+        } else {
+
+          header.classList.remove(
+            "scrolled"
+          );
+
+        }
+
+      }
+
+
+      window.addEventListener(
+        "scroll",
+        updateHeader,
+        { passive: true }
+      );
+
+
+      updateHeader();
+
+    }
+  );
+</script>
 <body>
 
   <!-- =====================================
-       HOMEPAGE
+       HOME
   ====================================== -->
 
-  <main class="portfolio-home">
+  <main
+    class="portfolio-home"
+    id="home"
+  >
 
     <img
       class="home-image"
-      src="images/DSC00835.JPG"
+      src="/images/Pyramid.JPG"
       alt="Featured photograph by Yasmyna Barakat"
     >
 
@@ -75,36 +145,41 @@
         aria-label="Main navigation"
       >
 
-        <a href="index.html">
+        <a href="#home">
           Home
         </a>
 
 
         <div class="home-dropdown">
 
-  <span
-    class="home-dropdown-label"
-    tabindex="0"
-  >
-    Collections
-  </span>
+          <span class="home-dropdown-label">
+            Collections
+          </span>
 
-  <div class="home-dropdown-menu">
+          <div class="home-dropdown-menu">
 
-    <a href="portraits.html">Portraits</a>
-    <a href="street.html">Street</a>
-    <a href="architecture.html">Architecture</a>
+            <a href="#portraits">
+              Portraits
+            </a>
 
-  </div>
+            <a href="#street">
+              Street
+            </a>
 
-</div>
+            <a href="#architecture">
+              Architecture
+            </a>
+
+          </div>
+
+        </div>
 
 
-        <a href="about.html">
+        <a href="#about">
           About
         </a>
 
-        <a href="contact.html">
+        <a href="#contact">
           Contact
         </a>
 
@@ -124,9 +199,603 @@
 
   </main>
 
+ <!-- =====================================
+       ABOUT
+  ====================================== -->
+
+  <section
+    class="about-page one-page-section"
+    id="about"
+  >
+
+    <div class="about-layout">
+
+
+      <div class="about-name">
+
+        <h2>
+
+          <span>
+            Yasmyna
+          </span>
+
+          <span>
+            Barakat
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <div class="about-role">
+        Photographer
+      </div>
+
+
+      <figure class="about-portrait">
+
+        <img
+          src="./images/about.jpg"
+          alt="Portrait of Yasmyna Barakat"
+        >
+
+      </figure>
+
+
+      <div class="about-writing">
+
+        <p class="about-quote">
+          “Photography lets me slow down, observe and
+          preserve the details that might otherwise
+          pass unnoticed.”
+        </p>
+
+
+        <div class="about-biography">
+
+          <p>
+            I’m Yasmyna Barakat, a photographer drawn
+            to light, structure, people and the quiet
+            moments found in everyday surroundings.
+          </p>
+
+          <p>
+            My work explores the way places and people
+            can feel familiar and unfamiliar at the
+            same time.
+          </p>
+
+          <p>
+            Through portraiture, street photography
+            and architecture, I look for repetition,
+            expression, movement and atmosphere.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  
+  <!-- =====================================
+       PORTRAITS
+  ====================================== -->
+
+  <section
+    class="one-page-section"
+    id="portraits"
+  >
+
+    <section class="collection-hero">
+
+      <img
+        class="collection-hero-image no-page-animation"
+        src="./images/portrait1.jpg"
+        alt="Portrait photograph"
+      >
+
+      <div
+        class="collection-hero-overlay"
+        aria-hidden="true"
+      ></div>
+
+      <div class="collection-hero-copy">
+
+        <p class="collection-hero-label">
+          Selected work
+        </p>
+
+        <h2 class="collection-hero-title">
+          Portraits
+        </h2>
+
+        <p class="collection-hero-subtitle">
+          People, expression, presence and quiet moments.
+        </p>
+
+      </div>
+
+      <a
+        class="collection-scroll"
+        href="#portraits-work"
+      >
+        Explore
+      </a>
+
+    </section>
+
+
+    <section
+      class="collection-content"
+      id="portraits-work"
+    >
+
+      <div class="collection-introduction">
+
+        <h2>
+          Portraits
+        </h2>
+
+        <p>
+          Portraits exploring expression, character,
+          light and the connection between the subject
+          and the camera.
+        </p>
+
+      </div>
+
+
+      <div class="collection-grid">
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/portrait1.jpg"
+            alt="Portrait photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/portrait2.jpg"
+            alt="Portrait photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/portrait3.jpg"
+            alt="Portrait photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/portrait4.jpg"
+            alt="Portrait photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/portrait5.jpg"
+            alt="Portrait photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/portrait6.jpg"
+            alt="Portrait photograph"
+          >
+
+        </figure>
+
+      </div>
+
+    </section>
+
+  </section>
+
 
   <!-- =====================================
-       OPENING PAGE
+       STREET
+  ====================================== -->
+
+  <section
+    class="one-page-section"
+    id="street"
+  >
+
+    <section class="collection-hero">
+
+      <img
+        class="collection-hero-image no-page-animation"
+        src="./images/street1.jpg"
+        alt="Street photograph"
+      >
+
+      <div
+        class="collection-hero-overlay"
+        aria-hidden="true"
+      ></div>
+
+      <div class="collection-hero-copy">
+
+        <p class="collection-hero-label">
+          Selected work
+        </p>
+
+        <h2 class="collection-hero-title">
+          Street
+        </h2>
+
+        <p class="collection-hero-subtitle">
+          Movement, observation and everyday life.
+        </p>
+
+      </div>
+
+      <a
+        class="collection-scroll"
+        href="#street-work"
+      >
+        Explore
+      </a>
+
+    </section>
+
+
+    <section
+      class="collection-content"
+      id="street-work"
+    >
+
+      <div class="collection-introduction">
+
+        <h2>
+          Street
+        </h2>
+
+        <p>
+          Moments found while moving through the city:
+          people, light, movement and details that might
+          otherwise go unnoticed.
+        </p>
+
+      </div>
+
+
+      <div class="collection-grid">
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/street1.jpg"
+            alt="Street photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/street2.jpg"
+            alt="Street photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/street3.jpg"
+            alt="Street photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/street4.jpg"
+            alt="Street photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/street5.jpg"
+            alt="Street photograph"
+          >
+
+        </figure>
+
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/street6.jpg"
+            alt="Street photograph"
+          >
+
+        </figure>
+
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- =====================================
+       ARCHITECTURE
+  ====================================== -->
+
+  <section
+    class="architecture-page one-page-section"
+    id="architecture"
+  >
+
+    <section class="collection-hero">
+
+      <img
+        class="collection-hero-image no-page-animation"
+        src="./images/Echoed Openings.jpg"
+        alt="Architecture photograph"
+      >
+
+      <div
+        class="collection-hero-overlay"
+        aria-hidden="true"
+      ></div>
+
+
+      <div class="collection-hero-copy">
+
+        <p class="collection-hero-label">
+          Selected work
+        </p>
+
+        <h2 class="collection-hero-title">
+          Architecture
+        </h2>
+
+        <p class="collection-hero-subtitle">
+          Form, repetition, light and the spaces around us.
+        </p>
+
+      </div>
+
+
+      <a
+        class="collection-scroll"
+        href="#architecture-work"
+      >
+        Explore
+      </a>
+
+    </section>
+
+
+    <section
+      class="collection-content"
+      id="architecture-work"
+    >
+
+      <div class="collection-introduction">
+
+        <h2>
+          Architecture
+        </h2>
+
+        <p>
+          A study of structure, repetition, geometry
+          and light. These photographs explore the
+          relationship between constructed spaces
+          and the people who move through them.
+        </p>
+
+      </div>
+
+
+      <div class="collection-grid">
+
+        <figure class="gallery-item">
+
+          <img
+            src="./images/Echoed Openings.jpg"
+            alt="Echoed Openings"
+          >
+
+          <figcaption class="image-caption">
+            Echoed Openings
+          </figcaption>
+
+        </figure>
+
+
+        <!-- ADD YOUR OTHER ARCHITECTURE IMAGES HERE -->
+
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- =====================================
+       CONTACT
+  ====================================== -->
+
+  <section
+    class="contact-page one-page-section"
+    id="contact"
+  >
+
+    <div class="contact-layout">
+
+
+      <div class="contact-title">
+
+        <h2>
+
+          <span>
+            Get in
+          </span>
+
+          <span>
+            Touch
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <div class="contact-role">
+        Contact
+      </div>
+
+
+      <figure class="contact-portrait">
+
+        <img
+          src="./images/contact.jpg"
+          alt="Photograph by Yasmyna Barakat"
+        >
+
+      </figure>
+
+
+      <section class="contact-writing">
+
+        <div class="contact-introduction">
+
+          <p class="contact-heading">
+            Have a project, collaboration or idea in mind?
+          </p>
+
+          <p class="contact-description">
+            I would love to hear from you. Get in touch
+            about photography, collaborations or projects.
+          </p>
+
+        </div>
+
+
+        <div class="contact-details">
+
+
+          <div class="contact-detail-item">
+
+            <p>
+              Email
+            </p>
+
+            <a href="mailto:your@email.com">
+              your@email.com
+            </a>
+
+          </div>
+
+
+          <div class="contact-detail-item">
+
+            <p>
+              Phone
+            </p>
+
+            <a href="tel:+440000000000">
+              +44 0000 000000
+            </a>
+
+          </div>
+
+
+          <div class="contact-detail-item">
+
+            <p>
+              Instagram
+            </p>
+
+            <a
+              href="https://www.instagram.com/yourusername"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @yourusername
+            </a>
+
+          </div>
+
+
+          <div class="contact-detail-item">
+
+            <p>
+              LinkedIn
+            </p>
+
+            <a
+              href="https://www.linkedin.com/in/yourusername"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+
+          </div>
+
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <p>
+      © Yasmyna Barakat Photography
+    </p>
+
+  </footer>
+
+
+  <!-- =====================================
+       OPENING COVER
   ====================================== -->
 
   <section class="cover-intro">
@@ -141,7 +810,7 @@
 
         <img
           class="cover-image"
-          src="/DSC00835.JPG"
+          src="./images/homepage.jpg"
           alt="Opening photograph by Yasmyna Barakat"
         >
 
@@ -179,43 +848,59 @@
 
 
   <!-- =====================================
-       ANIMATION
+       HOMEPAGE ANIMATION
   ====================================== -->
 
   <script>
     document.addEventListener(
       "DOMContentLoaded",
       function () {
-        const page = document.documentElement;
-        const body = document.body;
+
+        const page =
+          document.documentElement;
+
+        const body =
+          document.body;
 
         const cover =
-          document.querySelector(".cover-intro");
+          document.querySelector(
+            ".cover-intro"
+          );
 
         const coverButton =
-          document.querySelector(".cover-button");
+          document.querySelector(
+            ".cover-button"
+          );
 
         const coverImage =
-          document.querySelector(".cover-image");
+          document.querySelector(
+            ".cover-image"
+          );
 
         const homeImage =
-          document.querySelector(".home-image");
+          document.querySelector(
+            ".home-image"
+          );
 
         const title =
-          document.querySelector(".cover-title");
+          document.querySelector(
+            ".cover-title"
+          );
 
         const subtitle =
-          document.querySelector(".cover-subtitle");
+          document.querySelector(
+            ".cover-subtitle"
+          );
 
         const parameters =
-          new URLSearchParams(window.location.search);
+          new URLSearchParams(
+            window.location.search
+          );
 
 
-        /*
-          Remove ?intro=1 from the address bar.
-        */
-
-        if (parameters.get("intro") === "1") {
+        if (
+          parameters.get("intro") === "1"
+        ) {
           window.history.replaceState(
             {},
             "",
@@ -224,11 +909,12 @@
         }
 
 
-        /*
-          Skip the intro after it has already played.
-        */
+        if (
+          page.classList.contains(
+            "skip-cover"
+          )
+        ) {
 
-        if (page.classList.contains("skip-cover")) {
           body.classList.add(
             "home-ready",
             "logo-swap"
@@ -241,10 +927,6 @@
           return;
         }
 
-
-        /*
-          Safety fallback.
-        */
 
         if (
           !cover ||
@@ -253,6 +935,7 @@
           !title ||
           !subtitle
         ) {
+
           body.classList.add(
             "home-ready",
             "logo-swap"
@@ -266,53 +949,96 @@
         }
 
 
-        /*
-          Split text into separate letters.
-        */
+        function createLetters(
+          element
+        ) {
 
-        function createLetters(element) {
-          const text = element.textContent.trim();
+          const text =
+            element.textContent.trim();
 
           element.textContent = "";
 
           const letters = [];
 
-          Array.from(text).forEach(function (character) {
-            const letter =
-              document.createElement("span");
 
-            letter.classList.add("cover-letter");
+          Array
+            .from(text)
+            .forEach(
+              function (character) {
 
-            letter.setAttribute(
-              "aria-hidden",
-              "true"
+                const letter =
+                  document.createElement(
+                    "span"
+                  );
+
+                letter.classList.add(
+                  "cover-letter"
+                );
+
+                letter.setAttribute(
+                  "aria-hidden",
+                  "true"
+                );
+
+
+                if (
+                  character === " "
+                ) {
+
+                  letter.classList.add(
+                    "space"
+                  );
+
+                  letter.innerHTML =
+                    "&nbsp;";
+
+                } else {
+
+                  letter.textContent =
+                    character;
+
+                }
+
+
+                element.appendChild(
+                  letter
+                );
+
+                letters.push(
+                  letter
+                );
+
+              }
             );
-
-            if (character === " ") {
-              letter.classList.add("space");
-              letter.innerHTML = "&nbsp;";
-            } else {
-              letter.textContent = character;
-            }
-
-            element.appendChild(letter);
-            letters.push(letter);
-          });
 
           return letters;
         }
 
 
-        /*
-          Reveal letters one at a time.
-        */
+        function revealLetters(
+          letters,
+          speed
+        ) {
 
-        function revealLetters(letters, speed) {
-          letters.forEach(function (letter, index) {
-            window.setTimeout(function () {
-              letter.classList.add("is-visible");
-            }, index * speed);
-          });
+          letters.forEach(
+            function (
+              letter,
+              index
+            ) {
+
+              window.setTimeout(
+                function () {
+
+                  letter.classList.add(
+                    "is-visible"
+                  );
+
+                },
+                index * speed
+              );
+
+            }
+          );
         }
 
 
@@ -322,166 +1048,221 @@
         const subtitleLetters =
           createLetters(subtitle);
 
-        let introStarted = false;
+        let introStarted =
+          false;
 
-
-        /*
-          Begin after both photographs are loaded.
-        */
 
         function startIntro() {
+
           if (introStarted) {
             return;
           }
 
           introStarted = true;
 
-          /*
-            Show the photograph before the letters.
-          */
-
-          body.classList.add("cover-image-ready");
+          body.classList.add(
+            "cover-image-ready"
+          );
 
 
-          /*
-            Yasmyna Barakat.
-          */
+          window.setTimeout(
+            function () {
 
-          window.setTimeout(function () {
-            revealLetters(titleLetters, 45);
-          }, 500);
+              revealLetters(
+                titleLetters,
+                45
+              );
 
-
-          /*
-            Photography.
-          */
-
-          window.setTimeout(function () {
-            revealLetters(subtitleLetters, 38);
-          }, 1300);
+            },
+            500
+          );
 
 
-          /*
-            Click instruction.
-          */
+          window.setTimeout(
+            function () {
 
-          window.setTimeout(function () {
-            body.classList.add("cover-words-ready");
-          }, 2050);
+              revealLetters(
+                subtitleLetters,
+                38
+              );
+
+            },
+            1300
+          );
+
+
+          window.setTimeout(
+            function () {
+
+              body.classList.add(
+                "cover-words-ready"
+              );
+
+            },
+            2050
+          );
         }
 
 
-        /*
-          Wait for an image to load or decode.
-        */
+        function waitForImage(
+          image
+        ) {
 
-        function waitForImage(image) {
           if (!image) {
             return Promise.resolve();
           }
+
 
           if (
             image.complete &&
             image.naturalWidth > 0
           ) {
-            if (typeof image.decode === "function") {
+
+            if (
+              typeof image.decode ===
+              "function"
+            ) {
+
               return image
                 .decode()
-                .catch(function () {});
+                .catch(
+                  function () {}
+                );
+
             }
 
             return Promise.resolve();
           }
 
-          return new Promise(function (resolve) {
-            image.addEventListener(
-              "load",
-              resolve,
-              { once: true }
-            );
 
-            image.addEventListener(
-              "error",
-              resolve,
-              { once: true }
-            );
-          });
+          return new Promise(
+            function (resolve) {
+
+              image.addEventListener(
+                "load",
+                resolve,
+                { once: true }
+              );
+
+              image.addEventListener(
+                "error",
+                resolve,
+                { once: true }
+              );
+
+            }
+          );
         }
 
 
         Promise
           .all([
-            waitForImage(coverImage),
-            waitForImage(homeImage)
+            waitForImage(
+              coverImage
+            ),
+            waitForImage(
+              homeImage
+            )
           ])
-          .then(startIntro);
+          .then(
+            startIntro
+          );
 
-
-        /*
-          Enter the homepage.
-        */
 
         function enterHomepage() {
+
           if (
-            body.classList.contains("entering-home")
+            body.classList.contains(
+              "entering-home"
+            )
           ) {
             return;
           }
 
-          document
-            .querySelectorAll(".cover-letter")
-            .forEach(function (letter) {
-              letter.classList.add("is-visible");
-            });
 
-          body.classList.add("entering-home");
+          document
+            .querySelectorAll(
+              ".cover-letter"
+            )
+            .forEach(
+              function (letter) {
+
+                letter.classList.add(
+                  "is-visible"
+                );
+
+              }
+            );
+
+
+          body.classList.add(
+            "entering-home"
+          );
+
 
           try {
+
             sessionStorage.setItem(
               "portfolioEntered",
               "yes"
             );
+
           } catch (error) {
-            console.log("Session storage is unavailable.");
+
+            console.log(
+              "Session storage unavailable."
+            );
+
           }
 
 
-          /*
-            Reveal navigation and quote.
-          */
+          window.setTimeout(
+            function () {
 
-          window.setTimeout(function () {
-            body.classList.add("home-ready");
-          }, 1250);
+              body.classList.add(
+                "home-ready"
+              );
 
-
-          /*
-            Replace moving title with real logo.
-          */
-
-          window.setTimeout(function () {
-            body.classList.add("logo-swap");
-          }, 1650);
+            },
+            1250
+          );
 
 
-          /*
-            Finish hiding the cover.
-          */
+          window.setTimeout(
+            function () {
 
-          window.setTimeout(function () {
-            body.classList.add("cover-finished");
-          }, 2050);
+              body.classList.add(
+                "logo-swap"
+              );
+
+            },
+            1650
+          );
 
 
-          /*
-            Remove cover after transitions.
-          */
+          window.setTimeout(
+            function () {
 
-          window.setTimeout(function () {
-            if (cover) {
-              cover.remove();
-            }
-          }, 2350);
+              body.classList.add(
+                "cover-finished"
+              );
+
+            },
+            2050
+          );
+
+
+          window.setTimeout(
+            function () {
+
+              if (cover) {
+                cover.remove();
+              }
+
+            },
+            2350
+          );
+
         }
 
 
@@ -489,6 +1270,42 @@
           "click",
           enterHomepage
         );
+
+      }
+    );
+  </script>
+
+
+  <!-- =====================================
+       FIX COLLECTION ANIMATIONS
+       WHEN USED ON ONE LONG PAGE
+  ====================================== -->
+
+  <script>
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        const images =
+          document.querySelectorAll(
+            ".no-page-animation"
+          );
+
+        images.forEach(
+          function (image) {
+
+            image.style.animation =
+              "none";
+
+            image.style.opacity =
+              "1";
+
+            image.style.transform =
+              "none";
+
+          }
+        );
+
       }
     );
   </script>
